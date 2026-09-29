@@ -80,6 +80,8 @@ HTTP / MCP / A2A / Skill 只是翻译层：同一状态机、同一 VDC 语义�
 | S-robot-fleet | 调度 Agent ↔ 机队分账 | 组合 | vision |
 | **S-openclaw-pair** | **车 × OpenClaw 结对** | agent_host 适配器 | **demoable** |
 | **S-mqtt-iot-adapter** | **IOT 传感器摘要适配器** | work_fn 适配器 | **demoable** |
+| **S-embodied-unitree-mock** | **宇树 Go2 具身 Mock** | robot_bus 适配器 | **demoable** |
+| **S-embodied-batch-smoke** | **具身 skeleton 批测 + 1×SETTLED** | generic_engine | **demoable** |
 | S-av-charge | 自动驾驶车 ↔ 充电设施 | energy + AV 身份 | **demoable** |
 | S-av-parking | 车 ↔ 场站泊位 | mobility（候选） | vision |
 | S-av-v2x | 车 ↔ 车 / 路侧协同交付 | V2V · V2I | vision |

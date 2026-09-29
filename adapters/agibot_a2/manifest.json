@@ -1,0 +1,29 @@
+{
+  "slug": "agibot_a2",
+  "title": "Agibot A2 embodied skeleton",
+  "kind": "robot_bus",
+  "status": "skeleton",
+  "maintainer": "novapanda",
+  "summary": "Skeleton catalog entry; Mock via generic_engine. Not a claimed OEM integration.",
+  "binding": "adapters/EMBODIED.md",
+  "paths": ["adapters/agibot_a2/"],
+  "profiles": ["NP-MIN", "NP-PHYS"],
+  "settlement_note": "mock",
+  "bus_type": "ROS2_DDS",
+  "supported_capabilities": ["physical_transport"],
+  "deliverable_profile": "actuation.robot.task",
+  "telemetry_mapping": {
+    "battery": "/agibot/battery",
+    "odom": "/agibot/odom"
+  },
+  "mock_default": {
+    "telemetry": {"battery_pct": 72.0, "device_state": "IDLE"},
+    "completion": {"kind": "arrive", "completion_proof": "mock-agibot-arrive"},
+    "duration_secs": 0.05
+  },
+  "devices": [{"vendor": "Agibot", "model": "A2", "interfaces": ["mock"]}],
+  "entry": {
+    "type": "work_fn",
+    "callable": "adapters.generic_engine.plugin:build_deliverable"
+  }
+}

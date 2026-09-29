@@ -1,0 +1,29 @@
+{
+  "slug": "geekplus_amr",
+  "title": "Geek+ AMR embodied skeleton",
+  "kind": "robot_bus",
+  "status": "skeleton",
+  "maintainer": "novapanda",
+  "summary": "VDA5050 MQTT skeleton; Mock via generic_engine. Not a claimed OEM integration.",
+  "binding": "adapters/EMBODIED.md",
+  "paths": ["adapters/geekplus_amr/"],
+  "profiles": ["NP-MIN", "NP-PHYS"],
+  "settlement_note": "mock",
+  "bus_type": "VDA5050_MQTT",
+  "supported_capabilities": ["physical_transport"],
+  "deliverable_profile": "actuation.robot.task",
+  "telemetry_mapping": {
+    "order": "vda5050/order",
+    "state": "vda5050/state"
+  },
+  "mock_default": {
+    "telemetry": {"battery_pct": 65.0, "device_state": "IDLE"},
+    "completion": {"kind": "arrive", "completion_proof": "mock-geekplus-arrive"},
+    "duration_secs": 0.05
+  },
+  "devices": [{"vendor": "Geek+", "model": "AMR", "interfaces": ["mock"]}],
+  "entry": {
+    "type": "work_fn",
+    "callable": "adapters.generic_engine.plugin:build_deliverable"
+  }
+}

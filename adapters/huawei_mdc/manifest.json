@@ -1,0 +1,28 @@
+{
+  "slug": "huawei_mdc",
+  "title": "Huawei MDC gateway embodied skeleton",
+  "kind": "robot_bus",
+  "status": "skeleton",
+  "maintainer": "novapanda",
+  "summary": "GATEWAY_PROXY skeleton; Mock via generic_engine. Not a claimed OEM integration.",
+  "binding": "adapters/EMBODIED.md",
+  "paths": ["adapters/huawei_mdc/"],
+  "profiles": ["NP-MIN", "NP-PHYS"],
+  "settlement_note": "mock",
+  "bus_type": "GATEWAY_PROXY",
+  "supported_capabilities": ["physical_transport"],
+  "deliverable_profile": "actuation.robot.task",
+  "telemetry_mapping": {
+    "vehicle_state": "gateway:/vehicle/state"
+  },
+  "mock_default": {
+    "telemetry": {"battery_pct": 90.0, "device_state": "IDLE"},
+    "completion": {"kind": "arrive", "completion_proof": "mock-mdc-arrive"},
+    "duration_secs": 0.05
+  },
+  "devices": [{"vendor": "Huawei", "model": "MDC", "interfaces": ["mock"]}],
+  "entry": {
+    "type": "work_fn",
+    "callable": "adapters.generic_engine.plugin:build_deliverable"
+  }
+}

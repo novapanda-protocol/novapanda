@@ -275,6 +275,42 @@
       "figure": "figures/05-iot-ecosystem.svg"
     },
     {
+      "id": "S-embodied-unitree-mock",
+      "tier": "adopter",
+      "title": "宇树 Go2 具身身体适配（Mock）",
+      "title_en": "Unitree Go2 embodied body adapter (mock)",
+      "onesentence": "低电量 Go2 请求充电；Mock 身体产出 energy deliverable → SETTLED（mock 结算）。",
+      "actors": ["unitree go2 client", "edge charger provider"],
+      "resource_type": "energy.electric.dc",
+      "rule_id": "R-energy-dc-meter-v1",
+      "evidence": ["metered", "dual_signed"],
+      "status": "demoable",
+      "try": [
+        "demo/embodied_unitree_mock.py",
+        "adapters/unitree_go2/",
+        "docs/ecosystem-adapters.md"
+      ],
+      "figure": "figures/05-iot-ecosystem.svg"
+    },
+    {
+      "id": "S-embodied-batch-smoke",
+      "tier": "adopter",
+      "title": "具身 skeleton 批测（Mock）",
+      "title_en": "Embodied skeleton batch smoke + one SETTLED",
+      "onesentence": "多家 skeleton 只验 deliverable 形状；另跑 1 笔 mock SETTLED（非 Top20 全结算表演）。",
+      "actors": ["generic_engine", "skeleton vendors"],
+      "resource_type": "actuation.robot.task",
+      "rule_id": "R-actuation-task-v1",
+      "evidence": ["dual_signed"],
+      "status": "demoable",
+      "try": [
+        "demo/embodied_batch_smoke.py",
+        "adapters/EMBODIED.md",
+        "adapters/generic_engine/"
+      ],
+      "figure": "figures/05-iot-ecosystem.svg"
+    },
+    {
       "id": "S-mqtt-iot-adapter",
       "tier": "adopter",
       "title": "IOT 传感器摘要适配器",

@@ -51,7 +51,7 @@
 |------|------|------------|
 | **agent_host** | OpenClaw / IDE / 编排器 | `adapters/openclaw`（指向 demo） |
 | **work_fn** | 任意 Python 可调用交付 | `adapters/mqtt_iot`（示例） |
-| **robot_bus** | ROS2 / DDS 事件 → deliverable | `adapters/ros2`（骨架，待硬件伙伴填） |
+| **robot_bus** | ROS2 / DDS / 网关事件 → deliverable | **`adapters/EMBODIED.md`** · `generic_engine` · **`unitree_go2`**（example）· 多家 skeleton |
 | **http_surface** | 已有 MCP/A2A/Skill | `novapanda/surfaces/*` |
 
 **不做**：为每个品牌单独 fork CORE。

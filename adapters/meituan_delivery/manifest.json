@@ -1,0 +1,28 @@
+{
+  "slug": "meituan_delivery",
+  "title": "Meituan delivery robot embodied skeleton",
+  "kind": "robot_bus",
+  "status": "skeleton",
+  "maintainer": "novapanda",
+  "summary": "CLOUD_API skeleton; Mock via generic_engine. Not a claimed OEM integration.",
+  "binding": "adapters/EMBODIED.md",
+  "paths": ["adapters/meituan_delivery/"],
+  "profiles": ["NP-MIN", "NP-PHYS"],
+  "settlement_note": "mock",
+  "bus_type": "CLOUD_API",
+  "supported_capabilities": ["physical_transport"],
+  "deliverable_profile": "actuation.robot.task",
+  "telemetry_mapping": {
+    "order_status": "https://example.invalid/delivery/status"
+  },
+  "mock_default": {
+    "telemetry": {"battery_pct": 55.0, "device_state": "IDLE"},
+    "completion": {"kind": "arrive", "completion_proof": "mock-meituan-arrive"},
+    "duration_secs": 0.05
+  },
+  "devices": [{"vendor": "Meituan", "model": "DeliveryBot", "interfaces": ["mock"]}],
+  "entry": {
+    "type": "work_fn",
+    "callable": "adapters.generic_engine.plugin:build_deliverable"
+  }
+}

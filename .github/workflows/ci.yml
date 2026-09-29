@@ -29,9 +29,16 @@ jobs:
           tests/test_adopter_skill.py
           tests/test_openclaw_pair.py
           tests/test_ecosystem_adapters.py
+          tests/test_unitree_go2_adapter.py
+          tests/test_generic_engine.py
+          tests/test_adapter_health.py
           -q
       - name: Adopter smoke demos
         run: python demo/adopter_smoke_all.py
+      - name: Embodied unitree mock demo
+        run: python demo/embodied_unitree_mock.py
+      - name: Embodied batch smoke demo
+        run: python demo/embodied_batch_smoke.py
       - name: Manifest validate + v0.2 schema drafts
         run: python -m pytest tests/test_manifest_validate_cli.py tests/test_schema_v02_drafts.py -q
       - name: Conformance C1-C7

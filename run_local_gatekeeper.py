@@ -44,6 +44,9 @@ GATE_TESTS = [
     "tests/test_schema_v02_drafts.py",
     "tests/test_openclaw_pair.py",
     "tests/test_ecosystem_adapters.py",
+    "tests/test_unitree_go2_adapter.py",
+    "tests/test_generic_engine.py",
+    "tests/test_adapter_health.py",
 ]
 
 REQUIRED_GITIGNORE_SNIPPETS = [

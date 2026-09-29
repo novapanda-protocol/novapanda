@@ -1,0 +1,49 @@
+{
+  "slug": "unitree_go2",
+  "title": "Unitree Go2 embodied body adapter",
+  "kind": "robot_bus",
+  "status": "example",
+  "maintainer": "novapanda",
+  "summary": "Go2 telemetry/completion → deliverable only; MockBackend default; ROS2 optional soft-import.",
+  "binding": "docs/lite-embedded-boundary.md",
+  "paths": [
+    "adapters/unitree_go2/",
+    "demo/embodied_unitree_mock.py"
+  ],
+  "profiles": ["NP-MIN", "NP-PHYS", "NP-LITE"],
+  "settlement_note": "mock",
+  "bus_type": "ROS2_DDS",
+  "supported_capabilities": ["charging_service", "physical_transport"],
+  "deliverable_profile": "energy.electric.dc",
+  "telemetry_mapping": {
+    "battery": "/go2/battery_state",
+    "odom": "/go2/odom",
+    "pose": "/go2/pose"
+  },
+  "mock_default": {
+    "telemetry": {"battery_pct": 80.0, "device_state": "IDLE"},
+    "completion": {
+      "kind": "charge",
+      "kwh_delivered": "1.5",
+      "meter_signature": "mock-meter-go2"
+    },
+    "duration_secs": 0.05
+  },
+  "devices": [
+    {
+      "vendor": "Unitree",
+      "model": "Go2",
+      "interfaces": ["mock", "ros2_optional"]
+    }
+  ],
+  "sensors": ["battery", "odom", "pose"],
+  "versions": {
+    "adapter": "0.1.0",
+    "protocol_vdc": "0.1",
+    "ros2": "optional-system-rclpy"
+  },
+  "entry": {
+    "type": "work_fn",
+    "callable": "adapters.unitree_go2.plugin:build_deliverable"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "generic_engine",
+  "title": "Generic embodied engine (manifest-driven)",
+  "kind": "robot_bus",
+  "status": "example",
+  "maintainer": "novapanda",
+  "summary": "Config-driven EmbodiedBodyAdapter; MockBackend from manifest.mock_default. See adapters/EMBODIED.md.",
+  "binding": "adapters/EMBODIED.md",
+  "paths": [
+    "adapters/generic_engine/",
+    "demo/embodied_batch_smoke.py"
+  ],
+  "profiles": ["NP-MIN", "NP-PHYS", "NP-LITE"],
+  "settlement_note": "mock",
+  "bus_type": "MOCK",
+  "supported_capabilities": ["charging_service", "physical_transport"],
+  "deliverable_profile": "actuation.robot.task",
+  "entry": {
+    "type": "work_fn",
+    "callable": "adapters.generic_engine.plugin:build_deliverable"
+  }
+}

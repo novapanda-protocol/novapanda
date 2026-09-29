@@ -15,6 +15,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+# rclpy is provided by a system ROS 2 distro (not PyPI). Extra is a marker for docs/CI matrices.
+ros2 = []
 
 [build-system]
 requires = ["setuptools>=68"]
