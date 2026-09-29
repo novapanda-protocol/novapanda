@@ -274,11 +274,11 @@ def build_node_manifest(
         "operator": "北京青合数智科技有限公司",
         "settlement": settlement,
         "mock_trial": settlement in ("mock", "sandbox") or settlement_env == "sandbox",
-        "terms_url": "https://novapanda.io/terms.html",
-        "privacy_url": "https://novapanda.io/privacy.html",
+        "terms_url": "/terms.html",
+        "privacy_url": "/privacy.html",
         "endpoints": {
             "exchange": base,
-            "console": f"{base}/",
+            "console": f"{base}/playground",
             "health": f"{base}/health",
             "openapi": f"{base}/docs",
             "manifest": f"{base}/.well-known/novapanda.json",
@@ -369,9 +369,9 @@ def collect_node_profile(*, engine, app_state, ontology, rules, base_url: str) -
         else {},
         "links": {
             "spec": "https://github.com/novapanda-protocol/novapanda/blob/main/spec/SPEC.md",
-            "trial": "https://novapanda.io/trial.html",
-            "constitution": "https://novapanda.io/constitution.html",
-            "scenarios": "https://novapanda.io/scenarios/overview.html",
+            "trial": "/trial.html",
+            "constitution": "/constitution.html",
+            "scenarios": "/scenarios/overview.html",
             "github": "https://github.com/novapanda-protocol/novapanda",
         },
     }

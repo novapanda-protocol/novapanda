@@ -77,8 +77,8 @@ def render_dashboard(status, *, admin: bool = False) -> str:
         "reputation": {"total_entries": 0, "unique_agents": 0, "by_outcome": {}, "top_agents": [], "chain_valid": True},
         "exchanges": {"items": status.get("recent") or []},
         "links": {
-            "trial": "https://novapanda.io/trial.html",
-            "constitution": "https://novapanda.io/constitution.html",
+            "trial": "/trial.html",
+            "constitution": "/constitution.html",
             "spec": "https://github.com/novapanda-protocol/novapanda/blob/main/spec/SPEC.md",
             "github": "https://github.com/novapanda-protocol/novapanda",
         },

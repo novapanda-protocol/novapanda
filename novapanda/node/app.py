@@ -622,6 +622,11 @@ def create_app(
 
     @app.get("/", response_class=HTMLResponse, include_in_schema=False)
     def dashboard_home(request: Request):
+        # Prefer /playground when nginx serves the marketing site at /.
+        return render_console(_node_profile(request), admin=False)
+
+    @app.get("/playground", response_class=HTMLResponse, include_in_schema=False)
+    def dashboard_playground(request: Request):
         return render_console(_node_profile(request), admin=False)
 
     @app.get("/tools", response_class=HTMLResponse, include_in_schema=False)

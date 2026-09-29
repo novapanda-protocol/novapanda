@@ -61,7 +61,7 @@ def _exchange_table_rows(items: list[dict[str, Any]]) -> str:
     if not items:
         return (
             '<tr><td colspan="7" class="muted">尚无交换；可前往'
-            ' <a href="https://novapanda.io/trial.html">Trial</a> 脚本创建</td></tr>'
+            ' <a href="/trial.html">Trial</a> 脚本创建</td></tr>'
         )
     rows: list[str] = []
     for ex in items:
@@ -317,10 +317,10 @@ def _nav(*, admin: bool = False, active: str = "home") -> str:
     if admin:
         return (
             '<nav class="top">'
-            '<a href="/">试用台</a>'
+            '<a href="/playground">试用台</a>'
             '<a href="/admin" class="active">运维</a>'
             '<a href="/docs">API Docs</a>'
-            '<a href="https://novapanda.io/">官网</a>'
+            '<a href="/">官网</a>'
             '<a href="https://github.com/novapanda-protocol/novapanda">GitHub</a>'
             "</nav>"
         )
@@ -334,10 +334,10 @@ def _nav(*, admin: bool = False, active: str = "home") -> str:
 
     return (
         '<nav class="top">'
-        + link("/", "home", "试用台")
+        + link("/playground", "home", "试用台")
         + link("/tools", "tools", "调试工具")
         + link("/docs", "docs", "API Docs")
-        + '<a href="https://novapanda.io/">官网</a>'
+        + '<a href="/">官网</a>'
         + '<a href="https://github.com/novapanda-protocol/novapanda">GitHub</a>'
         + link("/login", "login", "登录", "btn-ghost")
         + link("/register", "register", "注册提额", "cta")
@@ -374,7 +374,7 @@ def _quiet_notice_bar(profile: Optional[dict[str, Any]] = None) -> str:
 <div class="notice-bar" role="note">
   <span class="notice-ico" aria-hidden="true">ℹ️</span>
   <span>{main}</span>
-  <a href="https://novapanda.io/constitution.html">了解边界说明 →</a>
+  <a href="/constitution.html">了解边界说明 →</a>
 </div>"""
 
 
@@ -419,7 +419,7 @@ def _layout(
     {body}
     <footer>
       北京青合数智科技有限公司 · NovaPanda 零号节点 ·
-      <a href="https://novapanda.io/trial.html">开发者 Trial</a> ·
+      <a href="/trial.html">开发者 Trial</a> ·
       场景图与叙事见官网 · 非银行/支付机构，不托管资金
     </footer>
   </div>
@@ -517,21 +517,21 @@ def _site_promo_banner(*, compact: bool = False) -> str:
     if compact:
         return (
             '<p class="muted">'
-            '<a href="https://novapanda.io/" rel="noopener">官网介绍与品牌图</a>'
-            ' · <a href="https://novapanda.io/trial.html" rel="noopener">Trial</a>'
+            '<a href="/" rel="noopener">官网介绍与品牌图</a>'
+            ' · <a href="/trial.html" rel="noopener">Trial</a>'
             '</p>'
         )
     return """
   <section class="card">
     <h2>官网 · 介绍与看图</h2>
     <p class="muted" style="margin-top:0">
-      海报、场景图、Cursor/Codex/MCP 对接说明在 <strong>novapanda.io</strong>。
+      海报、场景图、Cursor/Codex/MCP 对接说明在本站官网。
       本页是 mock 试用控制台；<strong>运营注册</strong>仅在需要提额或「我的交换」时使用。
     </p>
     <p class="muted">
-      <a href="https://novapanda.io/" rel="noopener">打开官网 →</a>
-      · <a href="https://novapanda.io/drafts/one-pager.html" rel="noopener">一张图看懂</a>
-      · <a href="https://novapanda.io/trial.html" rel="noopener">开发者 Trial</a>
+      <a href="/" rel="noopener">打开官网 →</a>
+      · <a href="/drafts/one-pager.html" rel="noopener">一张图看懂</a>
+      · <a href="/trial.html" rel="noopener">开发者 Trial</a>
     </p>
   </section>"""
 
@@ -611,7 +611,7 @@ def _panel_verify(profile: dict[str, Any]) -> str:
       <code>docs/IMPLEMENTER_GUIDE.md</code> / <code>docs/compatibility.md</code>。</p>
     <ul class="link-list">
       <li><a href="#scenarios">场景 Tab</a> — 开源 catalog</li>
-      <li><a href="https://novapanda.io/trial.html">Trial 指南</a></li>
+      <li><a href="/trial.html">Trial 指南</a></li>
       <li>本地：<code>python demo/nested_diligence.py</code> · <code>python -m conformance.run</code></li>
     </ul>
   </section>
@@ -919,7 +919,7 @@ def _panel_scenarios(profile: dict[str, Any]) -> str:
     sc = profile.get("scenarios") or {}
     scenarios = sc.get("scenarios") or []
     links = profile.get("links") or {}
-    overview = links.get("scenarios") or "https://novapanda.io/scenarios/overview.html"
+    overview = links.get("scenarios") or "/scenarios/overview.html"
     err = sc.get("error")
     if err:
         return (
@@ -1058,8 +1058,8 @@ def _panel_trial(profile: dict[str, Any]) -> str:
     link_items = "".join(
         f'<li><a href="{_esc(url)}" rel="noopener">{_esc(label)}</a></li>'
         for label, url in [
-            ("开发者 Trial 指南", links.get("trial", "https://novapanda.io/trial.html")),
-            ("协议宪法", links.get("constitution", "https://novapanda.io/constitution.html")),
+            ("开发者 Trial 指南", links.get("trial", "/trial.html")),
+            ("协议宪法", links.get("constitution", "/constitution.html")),
             ("规范 SPEC", links.get("spec", "")),
             ("GitHub 仓库", links.get("github", "")),
         ]
@@ -1087,8 +1087,8 @@ def _panel_trial(profile: dict[str, Any]) -> str:
   <section class="card">
     <h2>条款</h2>
     <p class="muted">
-      用户协议：<a href="{_esc(manifest.get('terms_url', 'https://novapanda.io/terms.html'))}">terms</a> ·
-      隐私政策：<a href="{_esc(manifest.get('privacy_url', 'https://novapanda.io/privacy.html'))}">privacy</a>
+      用户协议：<a href="{_esc(manifest.get('terms_url', '/terms.html'))}">terms</a> ·
+      隐私政策：<a href="{_esc(manifest.get('privacy_url', '/privacy.html'))}">privacy</a>
     </p>
   </section>
 </section>"""
@@ -1267,14 +1267,14 @@ def _trial_desk_body(profile: dict[str, Any]) -> str:
         <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
         <span>terminal · trial</span>
       </div>
-      <pre class="cmd"><span class="prompt">$</span> <span class="cmd-hl">curl</span> -fsS https://node.novapanda.io/health
+      <pre class="cmd"><span class="prompt">$</span> <span class="cmd-hl">curl</span> -fsS https://novapanda.suantokenai.online/health
 <span class="prompt">$</span> <span class="cmd-hl">git</span> clone https://github.com/novapanda-protocol/novapanda.git
 <span class="prompt">$</span> <span class="cmd-hl">cd</span> novapanda &amp;&amp; python -m venv .venv &amp;&amp; pip install -e .
 <span class="prompt">$</span> <span class="cmd-hl">python</span> demo/trial_remote.py</pre>
     </div>
     <p class="muted" style="margin:0">
       私钥仅在本地。输出含 <code>SETTLED</code> 与 VDC。
-      <a href="https://novapanda.io/trial.html">完整集成指引</a>
+      <a href="/trial.html">完整集成指引</a>
       （Cursor / Codex / MCP）→
     </p>
   </section>
@@ -1307,7 +1307,7 @@ def _trial_desk_body(profile: dict[str, Any]) -> str:
         <li><a href="/.well-known/novapanda.json"><span class="ico">📄</span>Manifest <code>/.well-known/novapanda.json</code></a></li>
         <li><a href="/docs"><span class="ico">🛠️</span>OpenAPI Swagger Docs</a></li>
         <li><a href="/tools"><span class="ico">🔌</span>调试工具（canonical / Bundle / claim mock）</a></li>
-        <li><a href="https://novapanda.io/scenarios/overview.html"><span class="ico">🎨</span>场景图（去官网 →）</a></li>
+        <li><a href="/scenarios/overview.html"><span class="ico">🎨</span>场景图（去官网 →）</a></li>
       </ul>
     </section>
   </div>
@@ -1359,7 +1359,7 @@ def render_tools_page(profile: dict[str, Any]) -> str:
         raw = raw[:idx] + "</div>\n<script>" + raw[idx + len("</section>\n<script>") :]
     raw = raw.replace(
         '<li><a href="#scenarios">场景 Tab</a> — 开源 catalog</li>',
-        '<li><a href="https://novapanda.io/scenarios/overview.html">场景图 → 官网</a></li>',
+        '<li><a href="/scenarios/overview.html">场景图 → 官网</a></li>',
     )
     return _layout("NovaPanda 零号 · 调试", raw, active="tools")
 
@@ -1377,14 +1377,14 @@ def render_register_page(profile: Optional[dict[str, Any]] = None) -> str:
   <section class="card">
     <h2 class="card-title">注册运营账户</h2>
     <p class="muted">不替代 Agent Ed25519 签名。介绍与看图请回
-      <a href="https://novapanda.io/">官网</a>。</p>
+      <a href="/">官网</a>。</p>
     <label class="field">邮箱 <input class="tool" id="reg-email" type="email" autocomplete="email" /></label>
     <label class="field">密码 <input class="tool" id="reg-pass" type="password" autocomplete="new-password" /></label>
     <label class="field">显示名 <input class="tool" id="reg-name" autocomplete="nickname" /></label>
     <label class="field" style="display:flex;align-items:center;gap:.5rem">
       <input type="checkbox" id="reg-terms" /> 同意
-      <a href="https://novapanda.io/terms.html">用户协议</a> 与
-      <a href="https://novapanda.io/privacy.html">隐私政策</a>
+      <a href="/terms.html">用户协议</a> 与
+      <a href="/privacy.html">隐私政策</a>
     </label>
     <button type="button" class="tool" id="reg-btn">注册</button>
     <pre class="json" id="reg-out">—</pre>
@@ -1526,7 +1526,7 @@ def render_exchange_detail(detail: dict[str, Any]) -> str:
 def _operator_layout(title: str, active: str, inner: str) -> str:
     return _layout(
         title,
-        f'<p><a href="/">← 试用台</a> · <a href="/login">换账号</a></p>{_operator_nav(active)}{inner}',
+        f'<p><a href="/playground">← 试用台</a> · <a href="/login">换账号</a></p>{_operator_nav(active)}{inner}',
         admin=False,
         active="operator",
     )
@@ -1733,7 +1733,7 @@ def render_operator_help() -> str:
 <section class="card">
   <h2>帮助 · Litmus</h2>
   <ul class="link-list">
-    <li><a href="https://novapanda.io/trial.html">Trial 指南</a></li>
+    <li><a href="/trial.html">Trial 指南</a></li>
     <li><a href="/docs">OpenAPI</a></li>
     <li><code>docs/IMPLEMENTER_GUIDE.md</code>（仓库）</li>
     <li><code>docs/compatibility.md</code>（兼容登记）</li>

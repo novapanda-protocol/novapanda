@@ -12,7 +12,7 @@
 | 主机名 | 角色 |
 |--------|------|
 | `suantokenai.online` | TokenLab（**勿动根站**）+ `/tianjin/` |
-| `novapanda.suantokenai.online` `/` | **302 → https://novapanda.io/**（官网默认） |
+| `novapanda.suantokenai.online` `/` | **本机静态官网**（`docs/` → `/var/www/novapanda-site`；与 novapanda.io 同内容镜像） |
 | `novapanda.suantokenai.online` `/playground` | 零号 Developer Playground |
 | `novapanda.suantokenai.online` `/health` 等 | API / Manifest 仍在本机 |
 | `node.novapanda.io` | **规范名**（DNS 切到同机后恢复） |
@@ -116,6 +116,15 @@ curl -fsS -o /dev/null -w "%{http_code}\n" https://suantokenai.online/api/v1/cal
 - 对公网暴露 8000  
 - `docker compose` 默认起 **Caddy** 抢 80/443  
 - 把 NovaPanda 挂到 TokenLab 的 `/` 或未约定路径前缀  
+
+---
+
+## 同域官网（已落地）
+
+- `/` → `/var/www/novapanda-site`（`docs/` 镜像）；`/playground` + 无静态文件路径 → `127.0.0.1:8000`
+- 更新静态站：`deploy/scripts/site-on-tencent.sh`
+- 全量恢复源码+env+站点：`deploy/scripts/restore-tencent-src.sh`（误删 `/opt/novapanda/src` 时用）
+- 控制台「官网」为同域 `/`，勿再写死 `https://novapanda.io/`
 
 ---
 
