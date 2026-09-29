@@ -20,16 +20,14 @@
 
 1. 统一身体接口（与 `unitree_go2.EmbodiedBodyAdapter` 同形）。  
 2. Manifest 可声明总线类型与 mock 默认遥测，供 **配置驱动引擎** 使用。  
-3. 先落 **3～5 家**：1 example（unitree）+ 若干 skeleton；其余厂商以后脚本增量。  
-4. Demo：批测 deliverable 形状；**至多 1 笔** SETTLED（mock）。  
-5. 契约补齐：物理安全一票否决 · 双侧 Evidence 形状 · 时延分层（informative）· 最小遥测降级 · 健康断言 CI。
-
-### 非目标
+3. **Top20 目录占坑**：1 example（unitree）+ 19 skeleton（`top20_catalog.json` + 脚本）；不宣称 OEM 已对接。  
+4. Demo：批测 **全部** Top20 skeleton 的 deliverable 形状；CI/脚本另跑 **30 笔 mock SETTLED**（循环目录，非 OEM 认证）。  
+5. 契约补齐：物理安全一票否决 · 双侧 Evidence 形状 · 时延分层（informative）· 最小遥测降级 · 健康断言 CI。### 非目标
 
 - 不签发 VDC；不改 `TRANSITIONS`。  
 - 适配器不得把交易直接打成 `DISPUTED`（争议走 CORE 既有 `dispute()`）。  
 - 不强制 `rclpy` / `paho-mqtt` 进 CORE 依赖。  
-- 不宣称 Top20「已对接」；skeleton 仅占坑。  
+- 不宣称 Top20「已对接」；skeleton 仅占坑（目录可满 20，不等于 OEM 认证）。  
 - 不做 20×全生命周期 SETTLED 表演。  
 - 不新建 `adapters/manifests/` 平行目录。  
 - 本阶段不实现毫秒级 P2P 实时通道。
@@ -113,17 +111,42 @@ from_manifest(slug|path) -> GenericEmbodiedAdapter
 
 ---
 
-## 5. 本阶段厂商种子
+## 5. Top20 厂商目录（配置占坑）
 
-| slug | bus_type | status | deliverable_profile |
-|------|----------|--------|---------------------|
-| `unitree_go2` | ROS2_DDS | **example**（已有） | energy / arrive |
-| `agibot_a2` | ROS2_DDS | skeleton | actuation.robot.task |
-| `geekplus_amr` | VDA5050_MQTT | skeleton | actuation.robot.task |
-| `huawei_mdc` | GATEWAY_PROXY | skeleton | actuation.robot.task |
-| `meituan_delivery` | CLOUD_API | skeleton | actuation.robot.task |
+真源清单：[`top20_catalog.json`](top20_catalog.json)。生成增量：
 
-后续 Top20 用 `scripts/generate_vendor_skeletons.py` **只生成 skeleton manifest**，禁止默认 `example`。
+```bash
+python scripts/generate_vendor_skeletons.py --from-catalog
+```
+
+| # | slug | bus_type | status |
+|---|------|----------|--------|
+| 1 | `unitree_go2` | ROS2_DDS | **example** |
+| 2 | `agibot_a2` | ROS2_DDS | skeleton |
+| 3 | `geekplus_amr` | VDA5050_MQTT | skeleton |
+| 4 | `huawei_mdc` | GATEWAY_PROXY | skeleton |
+| 5 | `meituan_delivery` | CLOUD_API | skeleton |
+| 6 | `boston_dynamics_spot` | ROS2_DDS | skeleton |
+| 7 | `figure_02` | ROS2_DDS | skeleton |
+| 8 | `tesla_optimus` | CLOUD_API | skeleton |
+| 9 | `ubtech_walker` | ROS2_DDS | skeleton |
+| 10 | `fourier_gr1` | ROS2_DDS | skeleton |
+| 11 | `xiaomi_cyberone` | ROS2_DDS | skeleton |
+| 12 | `agility_digit` | ROS2_DDS | skeleton |
+| 13 | `deep_robotics_x30` | ROS2_DDS | skeleton |
+| 14 | `limx_dynamics` | ROS2_DDS | skeleton |
+| 15 | `galbot` | ROS2_DDS | skeleton |
+| 16 | `pudu_delivery` | CLOUD_API | skeleton |
+| 17 | `hai_robotics` | VDA5050_MQTT | skeleton |
+| 18 | `quicktron_amr` | VDA5050_MQTT | skeleton |
+| 19 | `neolix_vehicle` | GATEWAY_PROXY | skeleton |
+| 20 | `xpeng_robotaxi` | GATEWAY_PROXY | skeleton |
+
+总线覆盖：`ROS2_DDS` · `VDA5050_MQTT` · `GATEWAY_PROXY` · `CLOUD_API` 四类均有条目；运行时本阶段仍为 **Mock**（`bus_type` 声明用）。
+
+另有基础设施目录（**不计入** Top20）：`generic_engine`（引擎）· `ros2`（指针 skeleton）。
+
+禁止默认把上述 skeleton 标成 `example`；**不做** 20×SETTLED。
 
 ---
 
@@ -144,7 +167,8 @@ from_manifest(slug|path) -> GenericEmbodiedAdapter
 ## 7. 明确不做
 
 - 真 ROS/MQTT 订阅实现  
-- 20 家 SETTLED  
+- 20 家「OEM 已对接」宣称（skeleton 占坑 ≠ 认证）  
+- 把 30× mock SETTLED 解读为真机联调通过  
 - Pydantic 作为传输依赖  
 - 平行 `adapters/SPEC.md` / `adapters/base.py`（真源=本文 + `generic_engine`）  
 - CI 自动把 status 改成 `OUTDATED_…`  

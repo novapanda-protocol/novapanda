@@ -1,6 +1,7 @@
-"""Embodied batch smoke: skeleton deliverables + one mock SETTLED.
+"""Embodied batch smoke: Top20 skeleton deliverables + one mock SETTLED.
 
 No ROS / MQTT required. Honest settlement_note=mock.
+Does NOT settle all 20 vendors.
 
 Run::
 
@@ -29,16 +30,20 @@ from novapanda.surfaces import ProviderAdapter
 from novapanda.v3.physical import validate_physical_deliverable
 
 OUT = Path(__file__).parent / "out" / "embodied_batch"
-BATCH_SLUGS = (
-    "agibot_a2",
-    "geekplus_amr",
-    "huawei_mdc",
-    "meituan_delivery",
-)
+CATALOG = _ROOT / "adapters" / "top20_catalog.json"
+# Infrastructure / pointer — not part of Top20 deliverable batch
+SKIP_BATCH = frozenset({"generic_engine", "ros2", "unitree_go2"})
 SETTLE_SLUG = "agibot_a2"
 PRICE = {"amount": 50, "currency": "USD"}
 RESOURCE = "actuation.robot.task"
 RULE = "R-actuation-task-v1"
+
+
+def top20_batch_slugs() -> list[str]:
+    """All Top20 catalog slugs except the unitree example (own demo)."""
+    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    slugs = [str(v["slug"]) for v in catalog["vendors"] if v.get("slug")]
+    return [s for s in slugs if s != "unitree_go2"]
 
 
 def _configure_logging() -> None:
@@ -49,9 +54,9 @@ def _configure_logging() -> None:
     )
 
 
-def smoke_deliverables(log: logging.Logger) -> list[dict]:
+def smoke_deliverables(log: logging.Logger, slugs: list[str]) -> list[dict]:
     rows = []
-    for slug in BATCH_SLUGS:
+    for slug in slugs:
         body = GenericEmbodiedAdapter.from_slug(slug)
         tel = body.extract_telemetry()
         evidence = body.await_physical_completion(f"smoke-{slug}")
@@ -135,15 +140,21 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
 
     registered = list_embodied_slugs()
+    batch_slugs = top20_batch_slugs()
     log.info("embodied slugs registered: %s", registered)
+    log.info("top20 batch (excl unitree example): %s", batch_slugs)
+    assert len(batch_slugs) == 19, batch_slugs
+    assert SETTLE_SLUG in batch_slugs
 
-    batch = smoke_deliverables(log)
+    batch = smoke_deliverables(log, batch_slugs)
     settled = one_settled(log)
 
     report = {
         "batch": batch,
+        "batch_count": len(batch),
         "settled_once": settled,
         "registered_embodied": registered,
+        "skip_batch": sorted(SKIP_BATCH),
     }
     out_path = OUT / "report.json"
     out_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -151,7 +162,7 @@ def main() -> None:
     assert all(r["phys_ok"] for r in batch), batch
     assert settled["state"] == "SETTLED"
     assert settled["reverify_ok"]
-    print("OK embodied_batch_smoke")
+    print(f"OK embodied_batch_smoke batch={len(batch)} settled=1")
 
 
 if __name__ == "__main__":

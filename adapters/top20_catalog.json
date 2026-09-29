@@ -1,0 +1,26 @@
+{
+  "version": "0.1",
+  "note": "Scenario-alignment catalog only. status=skeleton unless noted. Not OEM certification.",
+  "vendors": [
+    {"slug": "unitree_go2", "bus": "ROS2_DDS", "title": "Unitree Go2", "status": "example", "skip_generate": true},
+    {"slug": "agibot_a2", "bus": "ROS2_DDS", "title": "Agibot A2", "status": "skeleton", "skip_generate": true},
+    {"slug": "geekplus_amr", "bus": "VDA5050_MQTT", "title": "Geek+ AMR", "status": "skeleton", "skip_generate": true},
+    {"slug": "huawei_mdc", "bus": "GATEWAY_PROXY", "title": "Huawei MDC gateway", "status": "skeleton", "skip_generate": true},
+    {"slug": "meituan_delivery", "bus": "CLOUD_API", "title": "Meituan delivery robot", "status": "skeleton", "skip_generate": true},
+    {"slug": "boston_dynamics_spot", "bus": "ROS2_DDS", "title": "Boston Dynamics Spot"},
+    {"slug": "figure_02", "bus": "ROS2_DDS", "title": "Figure 02"},
+    {"slug": "tesla_optimus", "bus": "CLOUD_API", "title": "Tesla Optimus"},
+    {"slug": "ubtech_walker", "bus": "ROS2_DDS", "title": "UBTECH Walker"},
+    {"slug": "fourier_gr1", "bus": "ROS2_DDS", "title": "Fourier GR-1"},
+    {"slug": "xiaomi_cyberone", "bus": "ROS2_DDS", "title": "Xiaomi CyberOne"},
+    {"slug": "agility_digit", "bus": "ROS2_DDS", "title": "Agility Digit"},
+    {"slug": "deep_robotics_x30", "bus": "ROS2_DDS", "title": "Deep Robotics X30"},
+    {"slug": "limx_dynamics", "bus": "ROS2_DDS", "title": "LimX Dynamics"},
+    {"slug": "galbot", "bus": "ROS2_DDS", "title": "Galbot"},
+    {"slug": "pudu_delivery", "bus": "CLOUD_API", "title": "Pudu delivery"},
+    {"slug": "hai_robotics", "bus": "VDA5050_MQTT", "title": "Hai Robotics"},
+    {"slug": "quicktron_amr", "bus": "VDA5050_MQTT", "title": "Quicktron AMR"},
+    {"slug": "neolix_vehicle", "bus": "GATEWAY_PROXY", "title": "Neolix L4 vehicle"},
+    {"slug": "xpeng_robotaxi", "bus": "GATEWAY_PROXY", "title": "XPENG Robotaxi gateway"}
+  ]
+}

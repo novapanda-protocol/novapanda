@@ -13,16 +13,44 @@
 
 **Default public entry (site):** [novapanda.io](https://novapanda.io) · [具身智能 / Embodied](https://novapanda.io/embodied.html) · [Vision](https://novapanda.io/vision.html) · [Trial](https://novapanda.io/trial.html)  
 
-**Zero node playground (temp):** [novapanda.suantokenai.online/playground](https://novapanda.suantokenai.online/playground) · `/` redirects to [novapanda.io](https://novapanda.io/) · canonical `node.novapanda.io` (relocating)
+**Zero node (temp host):** [novapanda.suantokenai.online](https://novapanda.suantokenai.online/) — `/` = marketing site mirror · [`/playground`](https://novapanda.suantokenai.online/playground) = Developer Playground · canonical `node.novapanda.io` (relocating)
 
-> **Ops:** AWS zero-node offline. Site-first narrative; TokenLab stays on [suantokenai.online](https://suantokenai.online/). Coexistence: [`deploy/TENCENT_COEXIST.md`](deploy/TENCENT_COEXIST.md).
+> **Ops:** AWS zero-node offline. Site-first on the Tencent backup host (coexists with TokenLab on [suantokenai.online](https://suantokenai.online/)). See [`deploy/TENCENT_COEXIST.md`](deploy/TENCENT_COEXIST.md).
 
 <details>
 <summary><strong>中文摘要</strong></summary>
 
-**NovaPanda 智能开放交割协议**：软件 Agent 与**具身设备**（车 / 桩 / 机器人）在无预建关系下完成跨主体价值交换。第一公民是 **VDC**，不是账户余额。具身适配器只产 deliverable，不改 CORE 状态机。官网 [novapanda.io](https://novapanda.io) 为默认对外入口；公开 Trial 仅 **mock 结算**。商标申请中，**勿用 ®**。
+**NovaPanda 智能开放交割协议**：软件 Agent、智能 IoT 与**具身设备**（车 / 桩 / 机器人）在无预建关系下自主交割。第一公民是 **VDC**（离线双签可复验），不是账户余额。具身适配器**只产 deliverable**，不签发 VDC、不改 CORE `TRANSITIONS`。公开 Trial **仅 mock 结算**。商标申请中，**勿用 ®**。
 
-**具身生态目录（诚实）：** 宇树 Go2（example）· 智元 / Geek+ / 华为 MDC / 美团（skeleton）· OpenClaw×车（reference）。详见 [`adapters/EMBODIED.md`](adapters/EMBODIED.md)。
+**入口**
+- 官网（GitHub Pages）：[novapanda.io](https://novapanda.io) · [具身专页](https://novapanda.io/embodied.html)
+- 腾讯备份同域：根路径官网镜像 · [试用台 /playground](https://novapanda.suantokenai.online/playground)
+
+**具身 Top20（诚实状态）** — 清单 [`adapters/top20_catalog.json`](adapters/top20_catalog.json)
+- **1× example**：`unitree_go2`（Mock 可 SETTLED）
+- **19× skeleton**：配置驱动 `generic_engine`；覆盖四总线 `ROS2_DDS` · `VDA5050_MQTT` · `GATEWAY_PROXY` · `CLOUD_API`
+- skeleton **≠** OEM「已对接」；Topic / 云 API 为占位
+- 验收：`demo/embodied_batch_smoke.py`（19 deliverable + 1 SETTLED）· `tests/test_embodied_settled_30.py`（**30 笔 mock SETTLED**）· `demo/embodied_unitree_mock.py`
+
+设计真源：[`adapters/EMBODIED.md`](adapters/EMBODIED.md)。
+
+</details>
+
+<details>
+<summary><strong>English summary (what shipped)</strong></summary>
+
+**NovaPanda** is a lightweight **verifiable delivery** protocol for agents, IoT, and embodied systems. Truth unit = **VDC** (dual-signed, offline re-verifiable). Embodied adapters emit **deliverables only** — never mint VDCs or rewrite CORE `TRANSITIONS`. Public trial settlement is **mock-only**.
+
+**Entrypoints**
+- Site: [novapanda.io](https://novapanda.io) · [Embodied](https://novapanda.io/embodied.html)
+- Temp host: [novapanda.suantokenai.online](https://novapanda.suantokenai.online/) serves the site at `/` and the playground at [`/playground`](https://novapanda.suantokenai.online/playground)
+
+**Embodied Top20 catalog** ([`adapters/top20_catalog.json`](adapters/top20_catalog.json))
+- **1 example** (`unitree_go2`) + **19 skeletons** driven by config (`generic_engine`) across four bus types
+- Skeletons are **placeholders**, not claimed OEM integrations
+- Checks: batch deliverable smoke · **30× mock SETTLED** (`tests/test_embodied_settled_30.py`) · unitree demo
+
+Design source: [`adapters/EMBODIED.md`](adapters/EMBODIED.md).
 
 </details>
 
@@ -32,6 +60,14 @@
 
 Chassis telemetry and task completion map to PHYS deliverables via `adapters/*` + `generic_engine`.  
 Hardware safety retains veto (`PHYSICAL_SAFETY_INTERRUPT` ≠ protocol breach). Dual-sided evidence may annotate variance; disputes use existing `DISPUTED`. Catalog vendors are **not** claimed OEM integrations unless `status=example|reference`.
+
+```bash
+python scripts/generate_vendor_skeletons.py --from-catalog
+python demo/embodied_batch_smoke.py      # 19× deliverable + 1× SETTLED
+python demo/embodied_settled_30.py       # 30× mock SETTLED over Top20
+python demo/embodied_unitree_mock.py     # Go2 example SETTLED
+pytest tests/test_embodied_settled_30.py tests/test_adapter_health.py -q
+```
 
 ---
 
@@ -179,6 +215,8 @@ python -m novapanda manifest validate ./manifest.json --require-profiles
 | [`demo/openclaw_pair/README.md`](demo/openclaw_pair/README.md) | Car × OpenClaw install + Skill shell |
 | [`spec/BINDING-OPENCLAW.md`](spec/BINDING-OPENCLAW.md) | OpenClaw binding (informative) |
 | [`docs/ecosystem-adapters.md`](docs/ecosystem-adapters.md) | Ecosystem adapter contract + community PR guide |
+| [`adapters/EMBODIED.md`](adapters/EMBODIED.md) | Embodied adapter design (ZH) · Top20 catalog |
+| [`adapters/top20_catalog.json`](adapters/top20_catalog.json) | Top20 vendor list (skeleton vs example) |
 | [`adapters/`](adapters/) | Adapter catalog (`python -m novapanda.ecosystem`) |
 | [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Production env · secrets · runner injection |
 | [`docs/OPEN_SOURCE_SCOPE.md`](docs/OPEN_SOURCE_SCOPE.md) | What is open vs body-private |

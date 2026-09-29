@@ -1,0 +1,51 @@
+{
+  "kind": "robot_bus",
+  "status": "skeleton",
+  "maintainer": "novapanda",
+  "binding": "adapters/EMBODIED.md",
+  "profiles": [
+    "NP-MIN",
+    "NP-PHYS"
+  ],
+  "settlement_note": "mock",
+  "supported_capabilities": [
+    "physical_transport"
+  ],
+  "deliverable_profile": "actuation.robot.task",
+  "service_latency_class": "ASYNC_BATCH",
+  "variance_threshold": "0.05",
+  "entry": {
+    "type": "work_fn",
+    "callable": "adapters.generic_engine.plugin:build_deliverable"
+  },
+  "slug": "hai_robotics",
+  "title": "Hai Robotics",
+  "summary": "Skeleton catalog entry (VDA5050_MQTT); Mock via generic_engine. Not a claimed OEM integration.",
+  "paths": [
+    "adapters/hai_robotics/"
+  ],
+  "bus_type": "VDA5050_MQTT",
+  "telemetry_mapping": {
+    "placeholder": "hai_robotics/telemetry"
+  },
+  "mock_default": {
+    "telemetry": {
+      "battery_pct": 70.0,
+      "device_state": "IDLE"
+    },
+    "completion": {
+      "kind": "arrive",
+      "completion_proof": "mock-hai_robotics-arrive"
+    },
+    "duration_secs": 0.05
+  },
+  "devices": [
+    {
+      "vendor": "TBD",
+      "model": "hai_robotics",
+      "interfaces": [
+        "mock"
+      ]
+    }
+  ]
+}

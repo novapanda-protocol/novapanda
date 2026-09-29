@@ -1,0 +1,51 @@
+{
+  "kind": "robot_bus",
+  "status": "skeleton",
+  "maintainer": "novapanda",
+  "binding": "adapters/EMBODIED.md",
+  "profiles": [
+    "NP-MIN",
+    "NP-PHYS"
+  ],
+  "settlement_note": "mock",
+  "supported_capabilities": [
+    "physical_transport"
+  ],
+  "deliverable_profile": "actuation.robot.task",
+  "service_latency_class": "ASYNC_BATCH",
+  "variance_threshold": "0.05",
+  "entry": {
+    "type": "work_fn",
+    "callable": "adapters.generic_engine.plugin:build_deliverable"
+  },
+  "slug": "boston_dynamics_spot",
+  "title": "Boston Dynamics Spot",
+  "summary": "Skeleton catalog entry (ROS2_DDS); Mock via generic_engine. Not a claimed OEM integration.",
+  "paths": [
+    "adapters/boston_dynamics_spot/"
+  ],
+  "bus_type": "ROS2_DDS",
+  "telemetry_mapping": {
+    "placeholder": "boston_dynamics_spot/telemetry"
+  },
+  "mock_default": {
+    "telemetry": {
+      "battery_pct": 70.0,
+      "device_state": "IDLE"
+    },
+    "completion": {
+      "kind": "arrive",
+      "completion_proof": "mock-boston_dynamics_spot-arrive"
+    },
+    "duration_secs": 0.05
+  },
+  "devices": [
+    {
+      "vendor": "TBD",
+      "model": "boston_dynamics_spot",
+      "interfaces": [
+        "mock"
+      ]
+    }
+  ]
+}

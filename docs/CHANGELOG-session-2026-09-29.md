@@ -13,7 +13,8 @@
 | Unitree Go2 example | `adapters/unitree_go2/` · `demo/embodied_unitree_mock.py` |
 | 配置引擎 | `adapters/generic_engine/`（Mock · Intent Suggestion · `compare_evidence` · 优雅降级） |
 | Skeleton 四家 | `agibot_a2` · `geekplus_amr` · `huawei_mdc` · `meituan_delivery` |
-| 批测 demo | `demo/embodied_batch_smoke.py`（4× deliverable + **1×** mock SETTLED） |
+| 批测 demo | `demo/embodied_batch_smoke.py`（**19×** deliverable + **1×** mock SETTLED） |
+| Top20 目录 | `adapters/top20_catalog.json` · 脚本 `--from-catalog` · 1 example + 19 skeleton |
 | 健康断言 | `tests/test_adapter_health.py`（失败即红，**不写回** manifest） |
 | 增量脚本 | `scripts/generate_vendor_skeletons.py` |
 | 场景 | `S-embodied-unitree-mock` · `S-embodied-batch-smoke` |
@@ -42,7 +43,9 @@ pytest tests/test_generic_engine.py tests/test_adapter_health.py \
 
 ## 刻意后置
 
-真 ROS/MQTT 订阅 · Top20 全 SETTLED · 毫秒级 P2P 通道 · CI 自动改 status
+真 ROS/MQTT 订阅 · Top20×SETTLED · 毫秒级 P2P 通道 · CI 自动改 status
+
+（Top20 **skeleton 占坑**已用配置跑完；仍不做 20 笔结算表演。）
 
 ---
 
