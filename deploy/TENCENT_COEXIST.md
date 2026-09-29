@@ -11,9 +11,11 @@
 
 | 主机名 | 角色 |
 |--------|------|
-| `suantokenai.online` | TokenLab（**勿动根站**） |
-| `novapanda.suantokenai.online` | **备份 / 迁移期入口**（先上） |
-| `node.novapanda.io` | **规范名**（DNS 切到同机后恢复；此前对外写「更新中」） |
+| `suantokenai.online` | TokenLab（**勿动根站**）+ `/tianjin/` |
+| `novapanda.suantokenai.online` `/` | **302 → https://novapanda.io/**（官网默认） |
+| `novapanda.suantokenai.online` `/playground` | 零号 Developer Playground |
+| `novapanda.suantokenai.online` `/health` 等 | API / Manifest 仍在本机 |
+| `node.novapanda.io` | **规范名**（DNS 切到同机后恢复） |
 
 对外一句话：
 

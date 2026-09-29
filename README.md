@@ -13,7 +13,7 @@
 
 **Default public entry (site):** [novapanda.io](https://novapanda.io) · [具身智能 / Embodied](https://novapanda.io/embodied.html) · [Vision](https://novapanda.io/vision.html) · [Trial](https://novapanda.io/trial.html)  
 
-**Zero node (temp):** [novapanda.suantokenai.online](https://novapanda.suantokenai.online/) · canonical `node.novapanda.io` (relocating)
+**Zero node playground (temp):** [novapanda.suantokenai.online/playground](https://novapanda.suantokenai.online/playground) · `/` redirects to [novapanda.io](https://novapanda.io/) · canonical `node.novapanda.io` (relocating)
 
 > **Ops:** AWS zero-node offline. Site-first narrative; TokenLab stays on [suantokenai.online](https://suantokenai.online/). Coexistence: [`deploy/TENCENT_COEXIST.md`](deploy/TENCENT_COEXIST.md).
 
