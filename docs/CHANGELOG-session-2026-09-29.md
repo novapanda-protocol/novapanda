@@ -15,6 +15,8 @@
 | Skeleton 四家 | `agibot_a2` · `geekplus_amr` · `huawei_mdc` · `meituan_delivery` |
 | 批测 demo | `demo/embodied_batch_smoke.py`（**19×** deliverable + **1×** mock SETTLED） |
 | Top20 目录 | `adapters/top20_catalog.json` · 脚本 `--from-catalog` · 1 example + 19 skeleton |
+| 30 笔 SETTLED | `tests/test_embodied_settled_30.py` · `demo/embodied_settled_30.py`（mock · Top20 循环） |
+| README | 中英文摘要（具身 Top20 · 腾讯同域入口 · 验收命令） |
 | 健康断言 | `tests/test_adapter_health.py`（失败即红，**不写回** manifest） |
 | 增量脚本 | `scripts/generate_vendor_skeletons.py` |
 | 场景 | `S-embodied-unitree-mock` · `S-embodied-batch-smoke` |
