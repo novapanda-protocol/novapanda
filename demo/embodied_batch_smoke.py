@@ -1,7 +1,7 @@
-"""Embodied batch smoke: Top20 skeleton deliverables + one mock SETTLED.
+"""Embodied batch smoke: demoed skeleton deliverables + one mock SETTLED.
 
+Covers Agibot / Geek+ / Huawei MDC / Meituan only (not expansion stubs).
 No ROS / MQTT required. Honest settlement_note=mock.
-Does NOT settle all 20 vendors.
 
 Run::
 
@@ -30,20 +30,17 @@ from novapanda.surfaces import ProviderAdapter
 from novapanda.v3.physical import validate_physical_deliverable
 
 OUT = Path(__file__).parent / "out" / "embodied_batch"
-CATALOG = _ROOT / "adapters" / "top20_catalog.json"
-# Infrastructure / pointer — not part of Top20 deliverable batch
-SKIP_BATCH = frozenset({"generic_engine", "ros2", "unitree_go2"})
+# Vendors adapted + demoed in this repo (robot_bus skeletons; unitree has its own demo)
+BATCH_SLUGS = (
+    "agibot_a2",
+    "geekplus_amr",
+    "huawei_mdc",
+    "meituan_delivery",
+)
 SETTLE_SLUG = "agibot_a2"
 PRICE = {"amount": 50, "currency": "USD"}
 RESOURCE = "actuation.robot.task"
 RULE = "R-actuation-task-v1"
-
-
-def top20_batch_slugs() -> list[str]:
-    """All Top20 catalog slugs except the unitree example (own demo)."""
-    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
-    slugs = [str(v["slug"]) for v in catalog["vendors"] if v.get("slug")]
-    return [s for s in slugs if s != "unitree_go2"]
 
 
 def _configure_logging() -> None:
@@ -140,10 +137,9 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
 
     registered = list_embodied_slugs()
-    batch_slugs = top20_batch_slugs()
+    batch_slugs = list(BATCH_SLUGS)
     log.info("embodied slugs registered: %s", registered)
-    log.info("top20 batch (excl unitree example): %s", batch_slugs)
-    assert len(batch_slugs) == 19, batch_slugs
+    log.info("demoed batch skeletons: %s", batch_slugs)
     assert SETTLE_SLUG in batch_slugs
 
     batch = smoke_deliverables(log, batch_slugs)
@@ -154,7 +150,7 @@ def main() -> None:
         "batch_count": len(batch),
         "settled_once": settled,
         "registered_embodied": registered,
-        "skip_batch": sorted(SKIP_BATCH),
+        "demoed_batch": batch_slugs,
     }
     out_path = OUT / "report.json"
     out_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

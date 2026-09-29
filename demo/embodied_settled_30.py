@@ -1,4 +1,4 @@
-"""Run 30 mock SETTLED exchanges over Top20 catalog (CLI smoke).
+"""Run 30 mock SETTLED exchanges over demoed robot_bus vendors (CLI smoke).
 
     python demo/embodied_settled_30.py
 """

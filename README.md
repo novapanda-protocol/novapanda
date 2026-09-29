@@ -26,31 +26,44 @@
 - 官网（GitHub Pages）：[novapanda.io](https://novapanda.io) · [具身专页](https://novapanda.io/embodied.html)
 - 腾讯备份同域：根路径官网镜像 · [试用台 /playground](https://novapanda.suantokenai.online/playground)
 
-**具身 Top20（诚实状态）** — 清单 [`adapters/top20_catalog.json`](adapters/top20_catalog.json)
-- **1× example**：`unitree_go2`（Mock 可 SETTLED）
-- **19× skeleton**：配置驱动 `generic_engine`；覆盖四总线 `ROS2_DDS` · `VDA5050_MQTT` · `GATEWAY_PROXY` · `CLOUD_API`
-- skeleton **≠** OEM「已对接」；Topic / 云 API 为占位
-- 验收：`demo/embodied_batch_smoke.py`（19 deliverable + 1 SETTLED）· `tests/test_embodied_settled_30.py`（**30 笔 mock SETTLED**）· `demo/embodied_unitree_mock.py`
+**本仓库已适配并 demo 的具身 / 车端（诚实状态）**
+| 对象 | slug | status | demo |
+|------|------|--------|------|
+| 宇树 Go2 | `unitree_go2` | **example** | `demo/embodied_unitree_mock.py` → mock SETTLED |
+| 智元 | `agibot_a2` | skeleton | `generic_engine` Mock · 批测 / 结算冒烟 |
+| Geek+ | `geekplus_amr` | skeleton | 同上（VDA5050_MQTT 声明） |
+| 华为 MDC | `huawei_mdc` | skeleton | 同上（GATEWAY_PROXY 声明） |
+| 美团配送 | `meituan_delivery` | skeleton | 同上（CLOUD_API 声明） |
+| OpenClaw × 车 | `openclaw` | reference | `demo/openclaw_pair/` · BINDING |
 
-设计真源：[`adapters/EMBODIED.md`](adapters/EMBODIED.md)。
+- 适配器只产 deliverable；skeleton **≠** OEM「已对接」
+- 验收：`demo/embodied_batch_smoke.py` · `demo/embodied_unitree_mock.py` · **30 笔** mock SETTLED（`tests/test_embodied_settled_30.py`，仅循环上述已 demo 厂商）
+- 设计：[`adapters/EMBODIED.md`](adapters/EMBODIED.md)
 
 </details>
 
 <details>
-<summary><strong>English summary (what shipped)</strong></summary>
+<summary><strong>English summary (what we adapted & demoed)</strong></summary>
 
-**NovaPanda** is a lightweight **verifiable delivery** protocol for agents, IoT, and embodied systems. Truth unit = **VDC** (dual-signed, offline re-verifiable). Embodied adapters emit **deliverables only** — never mint VDCs or rewrite CORE `TRANSITIONS`. Public trial settlement is **mock-only**.
+**NovaPanda** is a lightweight **verifiable delivery** protocol for agents, IoT, and embodied systems. Truth unit = **VDC**. Embodied adapters emit **deliverables only** — never mint VDCs or rewrite CORE `TRANSITIONS`. Public trial settlement is **mock-only**.
 
 **Entrypoints**
 - Site: [novapanda.io](https://novapanda.io) · [Embodied](https://novapanda.io/embodied.html)
-- Temp host: [novapanda.suantokenai.online](https://novapanda.suantokenai.online/) serves the site at `/` and the playground at [`/playground`](https://novapanda.suantokenai.online/playground)
+- Temp host: [novapanda.suantokenai.online](https://novapanda.suantokenai.online/) — site at `/`, playground at [`/playground`](https://novapanda.suantokenai.online/playground)
 
-**Embodied Top20 catalog** ([`adapters/top20_catalog.json`](adapters/top20_catalog.json))
-- **1 example** (`unitree_go2`) + **19 skeletons** driven by config (`generic_engine`) across four bus types
-- Skeletons are **placeholders**, not claimed OEM integrations
-- Checks: batch deliverable smoke · **30× mock SETTLED** (`tests/test_embodied_settled_30.py`) · unitree demo
+**Vendors adapted and demoed in this repo**
+| Vendor | slug | status | demo |
+|--------|------|--------|------|
+| Unitree Go2 | `unitree_go2` | **example** | `demo/embodied_unitree_mock.py` → mock SETTLED |
+| Agibot | `agibot_a2` | skeleton | `generic_engine` mock batch / settle |
+| Geek+ | `geekplus_amr` | skeleton | same (declared `VDA5050_MQTT`) |
+| Huawei MDC | `huawei_mdc` | skeleton | same (declared `GATEWAY_PROXY`) |
+| Meituan delivery | `meituan_delivery` | skeleton | same (declared `CLOUD_API`) |
+| OpenClaw × vehicle | `openclaw` | reference | `demo/openclaw_pair/` · BINDING |
 
-Design source: [`adapters/EMBODIED.md`](adapters/EMBODIED.md).
+- Skeletons are **not** OEM-certified integrations
+- Checks: batch smoke · unitree demo · **30× mock SETTLED** over the demoed robot_bus slugs above
+- Design: [`adapters/EMBODIED.md`](adapters/EMBODIED.md)
 
 </details>
 
@@ -62,10 +75,9 @@ Chassis telemetry and task completion map to PHYS deliverables via `adapters/*` 
 Hardware safety retains veto (`PHYSICAL_SAFETY_INTERRUPT` ≠ protocol breach). Dual-sided evidence may annotate variance; disputes use existing `DISPUTED`. Catalog vendors are **not** claimed OEM integrations unless `status=example|reference`.
 
 ```bash
-python scripts/generate_vendor_skeletons.py --from-catalog
-python demo/embodied_batch_smoke.py      # 19× deliverable + 1× SETTLED
-python demo/embodied_settled_30.py       # 30× mock SETTLED over Top20
-python demo/embodied_unitree_mock.py     # Go2 example SETTLED
+python demo/embodied_unitree_mock.py     # Unitree Go2 example → mock SETTLED
+python demo/embodied_batch_smoke.py      # Agibot/Geek+/MDC/Meituan deliverables + 1× SETTLED
+python demo/embodied_settled_30.py       # 30× mock SETTLED (demoed robot_bus slugs only)
 pytest tests/test_embodied_settled_30.py tests/test_adapter_health.py -q
 ```
 
@@ -215,8 +227,7 @@ python -m novapanda manifest validate ./manifest.json --require-profiles
 | [`demo/openclaw_pair/README.md`](demo/openclaw_pair/README.md) | Car × OpenClaw install + Skill shell |
 | [`spec/BINDING-OPENCLAW.md`](spec/BINDING-OPENCLAW.md) | OpenClaw binding (informative) |
 | [`docs/ecosystem-adapters.md`](docs/ecosystem-adapters.md) | Ecosystem adapter contract + community PR guide |
-| [`adapters/EMBODIED.md`](adapters/EMBODIED.md) | Embodied adapter design (ZH) · Top20 catalog |
-| [`adapters/top20_catalog.json`](adapters/top20_catalog.json) | Top20 vendor list (skeleton vs example) |
+| [`adapters/EMBODIED.md`](adapters/EMBODIED.md) | Embodied adapter design (demoed vendors + engine) |
 | [`adapters/`](adapters/) | Adapter catalog (`python -m novapanda.ecosystem`) |
 | [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Production env · secrets · runner injection |
 | [`docs/OPEN_SOURCE_SCOPE.md`](docs/OPEN_SOURCE_SCOPE.md) | What is open vs body-private |

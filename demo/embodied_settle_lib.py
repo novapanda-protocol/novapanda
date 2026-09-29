@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import json
-from pathlib import Path
 from typing import Any
 
 from fastapi.testclient import TestClient
@@ -16,10 +14,16 @@ from novapanda.sdk import NovaPandaClient
 from novapanda.surfaces import ProviderAdapter
 from novapanda.v3.physical import validate_physical_deliverable
 
-ROOT = Path(__file__).resolve().parents[1]
-CATALOG = ROOT / "adapters" / "top20_catalog.json"
-
 PRICE = {"amount": 50, "currency": "USD"}
+
+# Vendors actually adapted + demoed in this repo (not expansion stubs).
+DEMOED_ROBOT_BUS_SLUGS: tuple[str, ...] = (
+    "unitree_go2",
+    "agibot_a2",
+    "geekplus_amr",
+    "huawei_mdc",
+    "meituan_delivery",
+)
 
 # deliverable_profile → (resource_type, rule_id)
 _PROFILE_RULES = {
@@ -28,16 +32,15 @@ _PROFILE_RULES = {
 }
 
 
-def top20_slugs() -> list[str]:
-    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
-    return [str(v["slug"]) for v in catalog["vendors"]]
+def demoed_robot_bus_slugs() -> list[str]:
+    return list(DEMOED_ROBOT_BUS_SLUGS)
 
 
 def settled_slug_schedule(n: int = 30) -> list[str]:
-    """Cycle Top20 until length n (default 30 = 20 + first 10 again)."""
-    base = top20_slugs()
+    """Cycle demoed robot_bus slugs until length n (default 30 = 5×6)."""
+    base = demoed_robot_bus_slugs()
     if not base:
-        raise RuntimeError("empty top20 catalog")
+        raise RuntimeError("empty demoed slug list")
     out: list[str] = []
     i = 0
     while len(out) < n:
