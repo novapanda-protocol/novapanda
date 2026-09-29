@@ -1,0 +1,12 @@
+# Share host with existing nginx/TokenLab — bind node locally, do not publish Caddy.
+#
+#   cd deploy/docker
+#   docker compose -f docker-compose.yml -f docker-compose.nginx-coexist.yml \
+#     --env-file ../env/production.env up -d --build --scale caddy=0
+#
+# See ../TENCENT_COEXIST.md
+
+services:
+  node:
+    ports:
+      - "127.0.0.1:8000:8000"

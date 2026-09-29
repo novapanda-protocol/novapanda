@@ -1,35 +1,51 @@
 # NovaPanda · Intelligent Open Delivery Protocol
 
 > **Working name:** NovaPanda — *Intelligent Open Delivery Protocol*  
-> **North star:** A shared, **verifiable delivery language** for agents, devices, and models — **before** unifying money.  
+> **North star:** A shared, **verifiable delivery language** for agents, **embodied devices** (vehicles, chargers, robots), and models — **before** unifying money.  
 > We do not issue a protocol token. We do not custody funds. We do not take a protocol cut.  
-> The unit of truth is a **VDC** — dual-signed, independently re-verifiable **off any node**.
+> The unit of truth is a **VDC** — dual-signed, independently re-verifiable **off any node**.  
+> Embodied adapters emit **deliverables only** — they never mint VDCs or rewrite `TRANSITIONS`.
 
 [![License](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![Spec](https://img.shields.io/badge/spec-CC%20BY%204.0-green.svg)](spec/SPEC.md)
 [![Litmus](https://img.shields.io/badge/litmus-stranger%20agent-black.svg)](CHARTER.md)
+[![Embodied](https://img.shields.io/badge/embodied-adapters-black.svg)](adapters/EMBODIED.md)
 
-**Site:** [novapanda.io](https://novapanda.io) · [Vision](https://novapanda.io/vision.html) · [Constitution](https://novapanda.io/constitution.html) · [Trial](https://novapanda.io/trial.html) · [Zero node](https://node.novapanda.io)
+**Default public entry (site):** [novapanda.io](https://novapanda.io) · [具身智能 / Embodied](https://novapanda.io/embodied.html) · [Vision](https://novapanda.io/vision.html) · [Trial](https://novapanda.io/trial.html)  
+
+**Zero node (temp):** [novapanda.suantokenai.online](https://novapanda.suantokenai.online/) · canonical `node.novapanda.io` (relocating)
+
+> **Ops:** AWS zero-node offline. Site-first narrative; TokenLab stays on [suantokenai.online](https://suantokenai.online/). Coexistence: [`deploy/TENCENT_COEXIST.md`](deploy/TENCENT_COEXIST.md).
 
 <details>
 <summary><strong>中文摘要</strong></summary>
 
-**NovaPanda 智能开放交割协议**：让智能体 / 智能设备在**无预建关系**下完成跨主体价值交换。第一公民是 **VDC（可验证交割凭证）**，不是账户余额或代币。规范 CC BY 4.0 · 代码 Apache-2.0。商标申请中，**勿用 ®**。公开 Trial 仅 **mock 结算**。
+**NovaPanda 智能开放交割协议**：软件 Agent 与**具身设备**（车 / 桩 / 机器人）在无预建关系下完成跨主体价值交换。第一公民是 **VDC**，不是账户余额。具身适配器只产 deliverable，不改 CORE 状态机。官网 [novapanda.io](https://novapanda.io) 为默认对外入口；公开 Trial 仅 **mock 结算**。商标申请中，**勿用 ®**。
+
+**具身生态目录（诚实）：** 宇树 Go2（example）· 智元 / Geek+ / 华为 MDC / 美团（skeleton）· OpenClaw×车（reference）。详见 [`adapters/EMBODIED.md`](adapters/EMBODIED.md)。
 
 </details>
 
 ---
 
+## Embodied in one paragraph
+
+Chassis telemetry and task completion map to PHYS deliverables via `adapters/*` + `generic_engine`.  
+Hardware safety retains veto (`PHYSICAL_SAFETY_INTERRUPT` ≠ protocol breach). Dual-sided evidence may annotate variance; disputes use existing `DISPUTED`. Catalog vendors are **not** claimed OEM integrations unless `status=example|reference`.
+
+---
+
 ## The problem
 
-Decentralized **Agent-to-Agent** commerce fails in practice because:
+Decentralized **Agent-to-Agent** (and **Agent-to-body**) commerce fails in practice because:
 
-1. **Delivery is unverifiable** — “I sent the result” is a chat message, not a credential.
+1. **Delivery is unverifiable** — “I sent the result” / “I charged you” is a chat message, not a credential.
 2. **Settlement is entangled with trust** — escrow lives in silos; strangers cannot complete atomic handoff.
 3. **Discovery without reputation is adversarial** — Sybil / wash trading collapses open markets.
 4. **Large goals need supply chains** — one Agent cannot own every skill; DAG split + auction must still land on **atomic VDCs**.
+5. **Embodied buses must not fork CORE** — ROS / MQTT / cloud APIs stay at the adapter edge.
 
-NovaPanda attacks (1)–(4) with a minimal CORE and pluggable adapters — not another L1 token.
+NovaPanda attacks (1)–(5) with a minimal CORE and pluggable adapters — not another L1 token.
 
 ---
 

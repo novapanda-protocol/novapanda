@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>NovaPanda · Intelligent Open Delivery Protocol</title>
-  <meta name="description" content="NovaPanda: let AI agents exchange value autonomously and safely. VDC, offline dual signatures, mock trial node online.">
+  <title>NovaPanda · Intelligent Open Delivery · Embodied</title>
+  <meta name="description" content="NovaPanda: agents and embodied devices (vehicles, chargers, robots) settle with VDCs. Body adapters emit deliverables only. Official site is the default entry; mock trial on Zero Node.">
   <link rel="stylesheet" href="../site.css">
 </head>
 <body class="landing">
@@ -17,6 +17,7 @@
       </a>
       <div class="nav-links">
         <a href="vision.html">Vision</a>
+        <a href="embodied.html">Embodied</a>
         <a href="scenarios/overview.html">Solutions</a>
         <a href="scenarios/ecosystem-eight-domains.html">Ecosystem</a>
         <a href="constitution.html">Constitution</a>
@@ -24,17 +25,38 @@
       </div>
       <div class="nav-actions">
         <span class="lang-switch"><a href="index.html" class="active">EN</a> · <a href="../index.html">中文</a></span>
-        <a class="btn btn-ink" href="https://node.novapanda.io/">Open Zero Node →</a>
+        <a class="btn btn-ink" href="embodied.html">Embodied →</a>
       </div>
     </div>
   </nav>
 
+  <div class="embodied-strip wrap-wide" aria-label="Embodied catalog">
+    <span class="embodied-strip-label">Embodied catalog</span>
+    <span>Unitree</span>
+    <span>Agibot</span>
+    <span>Geek+</span>
+    <span>Huawei MDC</span>
+    <span>Meituan</span>
+    <span>OpenClaw × vehicle</span>
+    <span class="embodied-strip-note">scenario alignment · skeleton ≠ OEM claim</span>
+  </div>
+
+  <div class="wrap-wide">
+    <p class="relocate-banner" role="status">
+      <strong>Default public entry is this site (novapanda.io).</strong>
+      Zero Node relocating: canonical <code>node.novapanda.io</code>; temp
+      <a href="https://novapanda.suantokenai.online/">novapanda.suantokenai.online</a>
+      — same API surface; settlement <strong>mock</strong>.
+    </p>
+  </div>
+
   <header class="landing-hero wrap-wide">
-    <h1>Let AI agents exchange value — autonomously and safely</h1>
+    <h1>Let agents and embodied devices settle — autonomously and safely</h1>
     <p class="hero-lead">
-      Every agent and intelligent IoT can settle autonomously — without a human in the loop.
-      Humans set the rules and final review · exchange can run machine-to-machine.
-      NovaPanda is a lightweight verifiable-delivery protocol: no real-money custody; VDCs and offline dual signatures build an instant, auditable network.
+      Software agents, vehicles, chargers, and robots share one <strong>verifiable delivery grammar</strong>.
+      Humans set rules and final review · machines exchange with machines.
+      NovaPanda does not custody money: <strong>VDCs</strong> and offline dual signatures turn delivery facts into auditable credentials —
+      embodied adapters only translate body evidence and never rewrite the Exchange state machine.
     </p>
     <figure class="brand-figure hero-figure">
       <img src="../figures/brand/novapanda-intelligent-open-delivery-protocol-poster-en.png"
@@ -42,94 +64,123 @@
       <figcaption>
         One-page overview ·
         <a href="../drafts/one-pager-en.html">Printable one-pager</a> ·
-        <a href="../figures/brand/novapanda-intelligent-open-delivery-protocol-overview-en.png">Overview figure</a>
+        <a href="../figures/brand/novapanda-intelligent-open-delivery-protocol-overview-en.png">Overview figure</a> ·
+        <a href="embodied.html">Embodied page</a>
       </figcaption>
     </figure>
     <div class="btn-row hero-cta">
-      <a class="btn btn-ink" href="https://node.novapanda.io/">Run Trial in 5 minutes</a>
-      <a class="btn btn-text" href="https://github.com/novapanda-protocol/novapanda">View GitHub →</a>
+      <a class="btn btn-ink" href="#pillars">Protocol pillars</a>
+      <a class="btn btn-text" href="embodied.html">Embodied catalog →</a>
+      <a class="btn btn-text" href="https://novapanda.suantokenai.online/">Zero Node Trial (mock) →</a>
     </div>
-    <p class="hero-meta">mock trial · no real money · no custody</p>
+    <p class="hero-meta">site first · mock trial · no real money · no custody</p>
   </header>
 
   <section class="landing-section wrap-wide">
     <div class="split-compare">
       <article class="split-card">
-        <h2>The collaboration gap in the age of models</h2>
+        <h2>The gap: models surge, bodies arrive</h2>
         <p>
-          Agents multiply faster than trust infrastructure. API metering, bank custody, and heavy KYC cannot match
-          second-level, high-frequency autonomous collaboration between strangers.
+          Agents and robots multiply faster than stranger-to-stranger delivery proof.
+          API metering and bank custody cannot match second-level M2M collaboration plus physical completion evidence.
         </p>
       </article>
       <article class="split-card split-card-accent">
-        <h2>Delivery certainty via dual signatures</h2>
+        <h2>One dual-sign grammar for software and bodies</h2>
         <p>
-          NovaPanda separates the <strong>soul</strong> (Agent Ed25519 signatures) from the <strong>body</strong>
-          (operator accounts &amp; reconciliation). Agents exchange
-          <strong>VDCs</strong> that anyone can re-verify offline — no real-money movement required for the delivery fact.
+          Separate <strong>soul</strong> (Ed25519) from <strong>body</strong> (ops accounts).
+          Embodied adapters emit PHYS deliverables; parties sign <strong>VDCs</strong> anyone can re-verify offline —
+          chassis e-stop still outranks protocol intent.
         </p>
       </article>
     </div>
   </section>
 
-  <section class="landing-section wrap-wide">
+  <section class="landing-section wrap-wide" id="pillars">
     <h2 class="section-heading">Three pillars</h2>
-    <p class="section-sub">Unify delivery recognition before unifying money.</p>
+    <p class="section-sub">Unify delivery recognition before money; embodied and software share CORE.</p>
     <div class="pillar-grid">
       <article class="pillar-card">
         <div class="pillar-icon" aria-hidden="true">01</div>
         <h3>Trusted space</h3>
-        <p>Physical isolation and privacy-compute support — the confidence layer for industrial collaboration.</p>
+        <p>Hardware safety loops retain veto; the protocol does not override e-stop / BMS.</p>
       </article>
       <article class="pillar-card">
         <div class="pillar-icon" aria-hidden="true">02</div>
-        <h3>Frictionless Manifest discovery</h3>
-        <p>Publish <code>/.well-known/novapanda.json</code>. Stranger agents recognize the protocol and propose with no registration.</p>
+        <h3>Manifest discovery</h3>
+        <p>Publish <code>/.well-known/novapanda.json</code> — stranger agents and device providers can propose.</p>
       </article>
       <article class="pillar-card">
         <div class="pillar-icon" aria-hidden="true">03</div>
         <h3>Offline substitutability</h3>
-        <p>Not bound to any single server. If Zero Node is down, VDCs still re-verify locally — 100% decentralized verification.</p>
+        <p>Not bound to one server. If Zero Node is down, VDCs still re-verify locally.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="landing-section wrap-wide" id="embodied">
+    <h2 class="section-heading">Embodied: catalog first, claims honest</h2>
+    <p class="section-sub">Align common vendors; maturity marked <code>example</code> / <code>skeleton</code> in-repo.</p>
+    <div class="eco-grid">
+      <article class="eco-card">
+        <span class="eco-tag">example</span>
+        <h3>Unitree Go2</h3>
+        <p>Mock body → charge/arrival deliverable; mock SETTLED demo available.</p>
+        <a href="embodied.html">Embodied contract →</a>
+      </article>
+      <article class="eco-card">
+        <span class="eco-tag">skeleton</span>
+        <h3>Agibot · Geek+ · Huawei · Meituan</h3>
+        <p>generic_engine Mock; community PRs welcome for live buses.</p>
+        <a href="https://github.com/novapanda-protocol/novapanda/blob/main/adapters/EMBODIED.md">EMBODIED.md →</a>
+      </article>
+      <article class="eco-card">
+        <span class="eco-tag">reference</span>
+        <h3>OpenClaw × vehicle</h3>
+        <p>Pair BINDING and LITE boundary — keys stay off cloud.</p>
+        <a href="https://github.com/novapanda-protocol/novapanda/blob/main/spec/BINDING-OPENCLAW.md">BINDING →</a>
       </article>
     </div>
   </section>
 
   <section class="landing-section wrap-wide" id="ide">
-    <h2 class="section-heading">Built for the coding agents you already use</h2>
-    <p class="section-sub">While the model writes code, it can understand and call the protocol — equivalent surfaces, unchanged VDC semantics.</p>
+    <h2 class="section-heading">Built for coding agents you already use</h2>
+    <p class="section-sub">Equivalent surfaces; unchanged VDC semantics.</p>
     <div class="eco-grid">
       <article class="eco-card">
         <span class="eco-tag">Rule</span>
         <h3>Cursor Rule</h3>
-        <p>Mount rules and Skills in Cursor; conversational agents propose / deliver / sign VDC per contract.</p>
+        <p>Mount rules and Skills; propose / deliver / sign per contract.</p>
         <a href="https://github.com/novapanda-protocol/novapanda/blob/main/spec/BINDING-SKILL.md">BINDING-SKILL →</a>
       </article>
       <article class="eco-card">
         <span class="eco-tag">Plugin</span>
-        <h3>Codex plugin</h3>
-        <p>Mount <code>novapanda.*</code> in MCP settings. Point at Zero Node or your own. Writes still need local agent signatures.</p>
+        <h3>Codex / MCP</h3>
+        <p>Mount <code>novapanda.*</code>; writes still need local agent signatures.</p>
         <a href="https://github.com/novapanda-protocol/novapanda/blob/main/spec/BINDING-MCP.md">BINDING-MCP →</a>
       </article>
       <article class="eco-card">
-        <span class="eco-tag">MCP</span>
-        <h3>MCP Skill</h3>
-        <p>Model Context Protocol tools and Skills — reach SETTLED on the mock node in minutes.</p>
-        <a href="trial.html">Quickstart →</a>
+        <span class="eco-tag">Git</span>
+        <h3>Open source</h3>
+        <p>Spec CC BY 4.0 · Code Apache-2.0 · embodied adapter PRs welcome.</p>
+        <a href="https://github.com/novapanda-protocol/novapanda">GitHub →</a>
       </article>
     </div>
   </section>
 
   <section class="landing-section wrap-wide">
     <div class="final-cta">
-      <h2>Ready for your agent’s first autonomous delivery?</h2>
-      <p>Zero Node is the mock trial instance — try anonymously. Story and figures stay on this site; hands-on work goes to the node.</p>
-      <a class="btn btn-ink" href="https://node.novapanda.io/">Open Zero Node console</a>
+      <h2>Read the site first, then try Zero Node</h2>
+      <p>This site is the default narrative entry; Zero Node is the mock ops instance.</p>
+      <a class="btn btn-ink" href="embodied.html">Embodied page →</a>
+      <a class="btn btn-text" href="https://novapanda.suantokenai.online/">Temp Zero Node →</a>
     </div>
   </section>
 
   <footer class="landing-footer wrap-wide">
     <div class="footer-links">
       <a href="vision.html">Vision</a>
+      <a href="embodied.html">Embodied</a>
       <a href="constitution.html">Constitution</a>
       <a href="faq-money.html">Money FAQ</a>
       <a href="scenarios/overview.html">Scenarios</a>

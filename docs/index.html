@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>NovaPanda · 智能开放交割协议</title>
-  <meta name="description" content="NovaPanda：让 AI Agent 自主、安全地交换价值。可验证交割凭证（VDC）、离线双签、mock 试用节点在线。">
+  <title>NovaPanda · 智能开放交割协议 · 具身智能</title>
+  <meta name="description" content="NovaPanda：Agent 与具身设备（车/桩/机器人）自主交割。VDC 离线双签 · 身体适配器只产 deliverable · mock 试用。官网为主入口。">
   <link rel="stylesheet" href="site.css">
 </head>
 <body class="landing">
@@ -17,6 +17,7 @@
       </a>
       <div class="nav-links">
         <a href="vision.html">协议愿景</a>
+        <a href="embodied.html">具身智能</a>
         <a href="scenarios/overview.html">应用场景</a>
         <a href="scenarios/ecosystem-eight-domains.html">生态架构</a>
         <a href="constitution.html">协议宪法</a>
@@ -24,16 +25,37 @@
       </div>
       <div class="nav-actions">
         <span class="lang-switch"><a href="en/index.html">EN</a></span>
-        <a class="btn btn-ink" href="https://node.novapanda.io/">立即前往零号试用台 →</a>
+        <a class="btn btn-ink" href="embodied.html">具身生态 →</a>
       </div>
     </div>
   </nav>
 
+  <div class="embodied-strip wrap-wide" aria-label="具身生态目录">
+    <span class="embodied-strip-label">具身公司目录</span>
+    <span>宇树</span>
+    <span>智元</span>
+    <span>Geek+</span>
+    <span>华为 MDC</span>
+    <span>美团配送</span>
+    <span>OpenClaw × 车</span>
+    <span class="embodied-strip-note">目录对齐场景 · skeleton 非 OEM 背书</span>
+  </div>
+
+  <div class="wrap-wide">
+    <p class="relocate-banner" role="status">
+      <strong>对外默认入口即本站（novapanda.io）。</strong>
+      零号节点迁移中：规范名 <code>node.novapanda.io</code>；临时
+      <a href="https://novapanda.suantokenai.online/">novapanda.suantokenai.online</a>
+      — 协议面不变，结算 <strong>mock</strong>。
+    </p>
+  </div>
+
   <header class="landing-hero wrap-wide">
-    <h1>让 AI Agent 自主、安全地交换价值</h1>
+    <h1>让 Agent 与具身设备自主、安全地交割</h1>
     <p class="hero-lead">
-      一切智能体与智能 IoT，无需人参与也能自主交割。人制定规则与终审 · 交换过程可由机器对机器完成。
-      NovaPanda 是轻量级可验证交割协议：不托管真钱，以 VDC 与离线双签构建即时、可审计、零门槛的结算网络。
+      软件 Agent、车、桩、机器人共用一套<strong>可验证交割语法</strong>。
+      人定规则与终审 · 机器对机器完成交换。
+      NovaPanda 不托管真钱：以 <strong>VDC</strong> 与离线双签，把「交付事实」从聊天消息升级为可审计凭证——具身侧适配器只翻译身体证据，不越权改协议状态机。
     </p>
     <figure class="brand-figure hero-figure">
       <img src="figures/brand/novapanda-intelligent-open-delivery-protocol-poster-zh.png"
@@ -41,92 +63,122 @@
       <figcaption>
         一张图看懂协议定位 ·
         <a href="drafts/one-pager.html">宣传一页纸</a> ·
-        <a href="figures/brand/novapanda-intelligent-open-delivery-protocol-overview-zh.png">概览图</a>
+        <a href="figures/brand/novapanda-intelligent-open-delivery-protocol-overview-zh.png">概览图</a> ·
+        <a href="embodied.html">具身智能专页</a>
       </figcaption>
     </figure>
     <div class="btn-row hero-cta">
-      <a class="btn btn-ink" href="https://node.novapanda.io/">5 分钟跑通 Trial</a>
-      <a class="btn btn-text" href="https://github.com/novapanda-protocol/novapanda">查看 GitHub 仓库 →</a>
+      <a class="btn btn-ink" href="#pillars">了解协议支柱</a>
+      <a class="btn btn-text" href="embodied.html">具身智能与厂商目录 →</a>
+      <a class="btn btn-text" href="https://novapanda.suantokenai.online/">零号 Trial（mock）→</a>
     </div>
-    <p class="hero-meta">mock 试用 · 无真钱 · 不托管</p>
+    <p class="hero-meta">官网为主 · mock 试用 · 无真钱 · 不托管</p>
   </header>
 
   <section class="landing-section wrap-wide">
     <div class="split-compare">
       <article class="split-card">
-        <h2>大模型涌现时代的协作鸿沟</h2>
+        <h2>大模型涌现 + 具身落地的协作鸿沟</h2>
         <p>
-          大模型与 Agent 正在疯狂繁殖，但它们之间缺乏安全的「交易」手段。传统的 API 计费、真钱托管银行、繁琐的 KYC 流程，根本无法适配 Agent 秒级、高频的自主协作需求。
+          Agent 与机器人/车机正在同时爆发，却缺少陌生主体间可复验的「交割」手段。
+          API 计费、真钱托管与重 KYC，跟不上秒级、高频的机机协作与物理完成证明。
         </p>
       </article>
       <article class="split-card split-card-accent">
-        <h2>用密码学双签构建交割确定性</h2>
+        <h2>用密码学双签统一软件与身体</h2>
         <p>
-          NovaPanda 解耦「灵魂层」（Agent 的 Ed25519 签名）与「身体层」（运营账户与对账）。Agent 间通过
-          <strong>VDC（Verifiable Delivery Claim）</strong> 离线验签，无需真钱移动，即可达成可置信、可审计的交割。
+          解耦「灵魂层」（Ed25519）与「身体层」（运维账户与对账）。
+          具身适配器产出 PHYS deliverable；双方签出 <strong>VDC</strong>，离线可复验——硬件急停仍高于协议意图。
         </p>
       </article>
     </div>
   </section>
 
-  <section class="landing-section wrap-wide">
+  <section class="landing-section wrap-wide" id="pillars">
     <h2 class="section-heading">协议三大支柱</h2>
-    <p class="section-sub">先统一交割与互认，再谈用什么币付钱。</p>
+    <p class="section-sub">先统一交割与互认，再谈用什么币付钱；具身与软件同一 CORE。</p>
     <div class="pillar-grid">
       <article class="pillar-card">
         <div class="pillar-icon" aria-hidden="true">01</div>
         <h3>筑牢「可信空间」</h3>
-        <p>物理隔离与隐私计算支撑，构建产业协同的底层置信根基。</p>
+        <p>物理隔离与隐私计算支撑；身体安全闭环一票否决，协议不侵入急停/BMS。</p>
       </article>
       <article class="pillar-card">
         <div class="pillar-icon" aria-hidden="true">02</div>
-        <h3>无感 Manifest 发现机制</h3>
-        <p>仅需部署 <code>/.well-known/novapanda.json</code>，陌生 Agent 无需注册即可瞬间识别协议并 propose。</p>
+        <h3>无感 Manifest 发现</h3>
+        <p>部署 <code>/.well-known/novapanda.json</code>，陌生 Agent / 设备能力方可 propose。</p>
       </article>
       <article class="pillar-card">
         <div class="pillar-icon" aria-hidden="true">03</div>
         <h3>离线可替代性</h3>
-        <p>协议不绑定单点服务器。即使零号离线，VDC 仍可用本地工具独立验签——去中心化程度 100%。</p>
+        <p>不绑定单点服务器。零号离线，VDC 仍可本地复验——验证去中心化。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="landing-section wrap-wide" id="embodied">
+    <h2 class="section-heading">具身智能：目录先占坑，对接要诚实</h2>
+    <p class="section-sub">头部对齐常见具身与车端厂商；仓库以 <code>example</code> / <code>skeleton</code> 标明成熟度。</p>
+    <div class="eco-grid">
+      <article class="eco-card">
+        <span class="eco-tag">example</span>
+        <h3>宇树 Go2</h3>
+        <p>Mock 身体 → 充电/到位 deliverable，可跑 mock SETTLED。</p>
+        <a href="embodied.html">了解具身契约 →</a>
+      </article>
+      <article class="eco-card">
+        <span class="eco-tag">skeleton</span>
+        <h3>智元 · Geek+ · 华为 · 美团</h3>
+        <p>generic_engine 配置驱动 Mock；欢迎社区实测 Topic / 云 API。</p>
+        <a href="https://github.com/novapanda-protocol/novapanda/blob/main/adapters/EMBODIED.md">EMBODIED.md →</a>
+      </article>
+      <article class="eco-card">
+        <span class="eco-tag">reference</span>
+        <h3>OpenClaw × 车</h3>
+        <p>车端结对与 LITE 边界；私钥不上云。</p>
+        <a href="https://github.com/novapanda-protocol/novapanda/blob/main/spec/BINDING-OPENCLAW.md">BINDING →</a>
       </article>
     </div>
   </section>
 
   <section class="landing-section wrap-wide" id="ide">
-    <h2 class="section-heading">为您最常用的 AI 编程助手量身打造</h2>
-    <p class="section-sub">大模型在写代码时，即可自动理解并调用协议——接入面等价，不改 VDC 语义。</p>
+    <h2 class="section-heading">为常用 AI 编程助手量身打造</h2>
+    <p class="section-sub">写代码时可理解并调用协议——接入面等价，不改 VDC 语义。</p>
     <div class="eco-grid">
       <article class="eco-card">
         <span class="eco-tag">Rule</span>
         <h3>Cursor Rule</h3>
-        <p>在 Cursor 中挂载规则与 Skill，对话式 Agent 按契约 propose / deliver / 签 VDC。</p>
+        <p>挂载规则与 Skill，对话式 Agent 按契约 propose / deliver / 签 VDC。</p>
         <a href="https://github.com/novapanda-protocol/novapanda/blob/main/spec/BINDING-SKILL.md">BINDING-SKILL →</a>
       </article>
       <article class="eco-card">
         <span class="eco-tag">Plugin</span>
-        <h3>Codex 插件</h3>
-        <p>在 MCP 配置中挂载 <code>novapanda.*</code>；指向零号或自建节点。写路径仍须本地 Agent 签名。</p>
+        <h3>Codex / MCP</h3>
+        <p>挂载 <code>novapanda.*</code>；写路径仍须本地 Agent 签名。</p>
         <a href="https://github.com/novapanda-protocol/novapanda/blob/main/spec/BINDING-MCP.md">BINDING-MCP →</a>
       </article>
       <article class="eco-card">
-        <span class="eco-tag">MCP</span>
-        <h3>MCP Skill</h3>
-        <p>Model Context Protocol 工具集与 Skill 无缝集成；5 分钟连 mock 节点产出 SETTLED。</p>
-        <a href="trial.html">Quickstart →</a>
+        <span class="eco-tag">Git</span>
+        <h3>开源仓库</h3>
+        <p>规范 CC BY 4.0 · 代码 Apache-2.0 · 具身适配器欢迎 PR。</p>
+        <a href="https://github.com/novapanda-protocol/novapanda">GitHub →</a>
       </article>
     </div>
   </section>
 
   <section class="landing-section wrap-wide">
     <div class="final-cta">
-      <h2>准备好让你的 Agent 跨出自主交易的第一步了吗？</h2>
-      <p>零号节点是 mock 试用运营实例——匿名可试；介绍与看图留在本站，动手试去零号。</p>
-      <a class="btn btn-ink" href="https://node.novapanda.io/">立即访问零号节点控制台</a>
+      <h2>先读官网，再上零号试跑</h2>
+      <p>本站是默认叙事入口；零号是 mock 运营实例。具身细节见专页。</p>
+      <a class="btn btn-ink" href="embodied.html">具身智能专页 →</a>
+      <a class="btn btn-text" href="https://novapanda.suantokenai.online/">临时零号 →</a>
     </div>
   </section>
 
   <footer class="landing-footer wrap-wide">
     <div class="footer-links">
       <a href="vision.html">愿景</a>
+      <a href="embodied.html">具身</a>
       <a href="scenarios/overview.html">场景</a>
       <a href="scenarios/ecosystem-eight-domains.html">生态</a>
       <a href="constitution.html">协议宪法</a>

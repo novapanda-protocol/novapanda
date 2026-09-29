@@ -9,6 +9,9 @@
 
 本文即具身适配器规范真源（**不**另建平行 `adapters/SPEC.md`）。
 
+**对外叙事入口：** 官网 [novapanda.io](https://novapanda.io)（默认）· [具身专页](https://novapanda.io/embodied.html) · Git README 中文摘要。  
+**零号：** 临时 `novapanda.suantokenai.online` · 规范名 `node.novapanda.io`（迁移中）。
+
 ---
 
 ## 1. 目标与非目标

@@ -43,3 +43,16 @@ pytest tests/test_generic_engine.py tests/test_adapter_health.py \
 ## 刻意后置
 
 真 ROS/MQTT 订阅 · Top20 全 SETTLED · 毫秒级 P2P 通道 · CI 自动改 status
+
+---
+
+## 附录 · 零号迁移（同日后续）
+
+| 项 | 落点 |
+|----|------|
+| 共存运维 | `deploy/TENCENT_COEXIST.md` · `docker-compose.nginx-coexist.yml` |
+| 备份入口 | `novapanda.suantokenai.online`（规范名仍 `node.novapanda.io`） |
+| 官网条 | `docs/index.html` · `embodied.html` · EN · README（**默认入口=官网**） |
+| 巡检默认 | `health-watch.ps1` → 备份 URL |
+
+**你侧未完成**：Namecheap 切 `node.novapanda.io` · `gh auth` + push（含 embodied 官网改动与 `fb7bfd8`）

@@ -53,7 +53,10 @@ uvicorn novapanda.node.app:create_app_from_config --factory --host 0.0.0.0 --por
 
 Health: `GET /health` · Manifest: `GET /.well-known/novapanda.json`.
 
-Docker path: [`deploy/docker/`](../deploy/docker/) · AWS notes: [`deploy/AWS_P2_OPS.md`](../deploy/AWS_P2_OPS.md).
+Docker path: [`deploy/docker/`](../deploy/docker/) · AWS notes (historical): [`deploy/AWS_P2_OPS.md`](../deploy/AWS_P2_OPS.md) · **Tencent + TokenLab coexistence:** [`deploy/TENCENT_COEXIST.md`](../deploy/TENCENT_COEXIST.md).
+
+**Current public narrative (default):** [https://novapanda.io](https://novapanda.io) · embodied: [/embodied.html](https://novapanda.io/embodied.html)  
+**Current public node (migration):** `https://novapanda.suantokenai.online` · canonical hostname remains `node.novapanda.io`.
 
 ---
 

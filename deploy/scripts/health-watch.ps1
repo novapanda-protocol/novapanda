@@ -1,10 +1,11 @@
 # 连续 health 观察（P2 门禁：7 天无失败）
 #
 #   .\deploy\scripts\health-watch.ps1
-#   .\deploy\scripts\health-watch.ps1 -Url https://node.novapanda.io/health -Days 7
+#   .\deploy\scripts\health-watch.ps1 -Url https://novapanda.suantokenai.online/health -Days 7
+#   .\deploy\scripts\health-watch.ps1 -Url https://node.novapanda.io/health -Days 7   # after DNS cutover
 
 param(
-    [string]$Url = "https://node.novapanda.io/health",
+    [string]$Url = "https://novapanda.suantokenai.online/health",
     [int]$Days = 7
 )
 

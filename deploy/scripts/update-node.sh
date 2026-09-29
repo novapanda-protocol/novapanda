@@ -14,7 +14,9 @@ docker compose --env-file ../env/production.env build
 docker compose --env-file ../env/production.env up -d
 
 sleep 3
-curl -fsS "https://node.novapanda.io/health"
+DOMAIN="${NODE_DOMAIN:-novapanda.suantokenai.online}"
+curl -fsS "https://${DOMAIN}/health" || curl -fsS http://127.0.0.1:8000/health
 curl -fsS -o /dev/null -w "poster HTTP %{http_code}\n" \
-  "https://node.novapanda.io/static/brand/novapanda-intelligent-open-delivery-protocol-poster-zh.png"
-echo "NODE UPDATE OK"
+  "https://${DOMAIN}/static/brand/novapanda-intelligent-open-delivery-protocol-poster-zh.png" \
+  || true
+echo "NODE UPDATE OK (domain=${DOMAIN})"
