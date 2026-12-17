@@ -118,6 +118,7 @@ def main() -> None:
         "deliverable": held["deliverable"],
         "reverify": checks,
     }
+    (OUT / "settled_vdc.json").write_text(json.dumps(settled["vdc"], indent=2), encoding="utf-8")
     (OUT / "last_run.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8",
     )

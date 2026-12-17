@@ -420,7 +420,7 @@ def _layout(
     <footer>
       北京青合数智科技有限公司 · NovaPanda 零号节点 ·
       <a href="/trial.html">开发者 Trial</a> ·
-      场景图与叙事见官网 · 非银行/支付机构，不托管资金
+      <a href="https://novapanda.io/scenarios/overview.html">官网场景图</a> · 非银行/支付机构，不托管资金
     </footer>
   </div>
   {script_block}

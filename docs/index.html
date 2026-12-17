@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>NovaPanda · 智能开放交割协议 · 具身智能</title>
-  <meta name="description" content="一切智能体、智能 IoT 与具身智能，无需人参与也能自主交割。NovaPanda：VDC 离线双签 · 不托管真钱 · mock 试用。">
+  <meta name="description" content="记录机器人之间的交易和交换，按设备和时间查询，导出原始记录。">
   <link rel="stylesheet" href="site.css">
 </head>
 <body class="landing">
@@ -40,12 +40,15 @@
   </div>
 
   <header class="landing-hero wrap-wide">
-    <h1>让智能体、智能 IoT 与具身智能自主、安全地交割</h1>
+    <h1>记录机器人之间的每一次交易与交换</h1>
     <p class="hero-lead">
-      一切智能体、智能 IoT 与具身智能，无需人参与也能自主交割。
-      人制定规则与终审 · 交换过程可由机器对机器完成。
-      NovaPanda 是轻量级可验证交割协议：不托管真钱，以 VDC 与离线双签构建即时、可审计、零门槛的结算网络。
+      哪两台机器人，在什么时间，交换了什么？双方各自留存记录，日后可以查询和复验。
+      是否履约、如何验收与结算，由交易双方决定。
     </p>
+    <div class="btn-row hero-cta">
+      <a class="btn btn-ink" href="records.html">查看交换记录</a>
+      <a class="btn btn-text" href="#pillars">了解记录协议 →</a>
+    </div>
     <figure class="brand-figure hero-figure">
       <img src="figures/brand/novapanda-intelligent-open-delivery-protocol-poster-zh.png"
            alt="NovaPanda 智能开放交割协议 · 智能世界的开放交割语法" loading="lazy">
@@ -57,7 +60,6 @@
       </figcaption>
     </figure>
     <div class="btn-row hero-cta">
-      <a class="btn btn-ink" href="#pillars">了解协议支柱</a>
       <a class="btn btn-text" href="embodied.html">具身智能与厂商目录 →</a>
       <a class="btn btn-text" href="https://novapanda.suantokenai.online/playground">零号 Trial（mock）→</a>
     </div>
@@ -67,30 +69,24 @@
   <section class="landing-section wrap-wide">
     <div class="split-compare">
       <article class="split-card">
-        <h2>大模型涌现 + 具身落地的协作鸿沟</h2>
-        <p>
-          Agent 与机器人/车机正在同时爆发，却缺少陌生主体间可复验的「交割」手段。
-          API 计费、真钱托管与重 KYC，跟不上秒级、高频的机机协作与物理完成证明。
-        </p>
+        <h2>有价格的交易，也有不涉及钱的交换</h2>
+        <p>搬运机器人向充电设备购买电能，两台巡检机器人互换地图和路况。双方可用同一种格式记录参与者、时间、交换内容和关联编号。</p>
       </article>
       <article class="split-card split-card-accent">
-        <h2>用密码学双签统一软件与身体</h2>
-        <p>
-          解耦「灵魂层」（Ed25519）与「身体层」（运维账户与对账）。
-          具身适配器产出 PHYS deliverable；双方签出 <strong>VDC</strong>，离线可复验——硬件急停仍高于协议意图。
-        </p>
+        <h2>由参与方签名，记录可独立复验</h2>
+        <p>已有双签凭证（VDC）可以原样留存。签名可用于核对签署方和签名覆盖的内容，现场是否完成交付由当事方判断。</p>
       </article>
     </div>
   </section>
 
   <section class="landing-section wrap-wide" id="pillars">
     <h2 class="section-heading">协议三大支柱</h2>
-    <p class="section-sub">先统一交割与互认，再谈用什么币付钱；具身与软件同一 CORE。</p>
+    <p class="section-sub">交换记录独立于支付渠道，软件智能体和具身设备共享记录格式。</p>
     <div class="pillar-grid">
       <article class="pillar-card">
         <div class="pillar-icon" aria-hidden="true">01</div>
-        <h3>筑牢「可信空间」</h3>
-        <p>物理隔离与隐私计算支撑；身体安全闭环一票否决，协议不侵入急停/BMS。</p>
+        <h3>参与方身份</h3>
+        <p>双方以各自的密钥签署凭证，记录页不代签，也不接管设备。</p>
       </article>
       <article class="pillar-card">
         <div class="pillar-icon" aria-hidden="true">02</div>

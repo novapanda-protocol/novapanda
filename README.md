@@ -1,5 +1,9 @@
 # NovaPanda · Intelligent Open Delivery Protocol
 
+**[机器人交易与交换记录](https://novapanda.suantokenai.online/records.html)** · [本地网页](docs/records.html)
+
+记录哪两个机器人在什么时间交换了什么。支持手工登记、导入已有 VDC、查询和导出。数据只保存在当前浏览器，样例与个人记录分开。记录页不代签、不验收、不裁决、不处理付款。手工记录没有双方签名，导入凭证的签名可另用 `python -m novapanda.reverify 文件名.json` 离线检查。
+
 > **Working name:** NovaPanda — *Intelligent Open Delivery Protocol*  
 > **North star:** A shared, **verifiable delivery language** for agents, **embodied devices** (vehicles, chargers, robots), and models — **before** unifying money.  
 > We do not issue a protocol token. We do not custody funds. We do not take a protocol cut.  

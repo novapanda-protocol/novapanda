@@ -5,19 +5,20 @@
   pip install -e .
   python demo/trial_remote.py
 
-默认节点：https://node.novapanda.io（settlement: mock，无真钱）
+可用 NOVAPANDA_TRIAL_URL 覆盖默认试用节点（settlement: mock，无真钱）
 """
 
 from __future__ import annotations
 
 import json
+import os
 import secrets
 import sys
 
 from novapanda.identity import Identity
 from novapanda.sdk import NovaPandaClient
 
-BASE_URL = "https://node.novapanda.io"
+BASE_URL = os.getenv("NOVAPANDA_TRIAL_URL", "https://novapanda.suantokenai.online").rstrip("/")
 RULE_ID = "R-extract-invoice-v1"
 RESOURCE = "data.extraction.structured"
 PRICE = {"amount": 100, "currency": "USD"}

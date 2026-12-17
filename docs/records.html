@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>机器人交换记录 · NovaPanda</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#16313b;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1040px;margin:auto;padding:24px}nav,header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;padding-bottom:20px;border-bottom:1px solid #cddbdd}a{color:#07675f;font-size:20px;font-weight:bold;text-decoration:none}
+h1{font-size:clamp(26px,4vw,38px);margin:30px 0 6px}p,small{color:#4d676e;margin:4px 0 20px}
+button,input,select{font:inherit;border:1px solid #beced1;background:white;border-radius:8px;padding:8px 14px;color:inherit;max-width:100%}
+button{cursor:pointer;font-weight:600}button:hover{border-color:teal}.primary,button[aria-pressed=true]{background:#086960;color:white;border-color:#086960}
+section,form{background:white;border:1px solid #d9e3e5;border-radius:14px;margin:18px 0;padding:20px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}label input,label select{display:block;width:100%;margin-top:5px}
+#search{flex:1;min-width:180px}details{border-top:1px solid #d9e3e5;padding:18px 0}
+summary{display:grid;grid-template-columns:1fr 1.4fr 1.2fr auto;gap:16px;align-items:center;cursor:pointer;overflow-wrap:anywhere}
+summary:after{content:"展开 ↓";font-size:13px;color:teal}details[open] summary:after{content:"收起 ↑"}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4f4;padding:14px}b{font-weight:600}#message{color:#975017;overflow-wrap:anywhere}
+#total{margin:18px 0;color:#507078}footer{color:#56717a}footer a{font-size:14px}
+@media(max-width:660px){main,section,form{padding:14px}.fields,summary{grid-template-columns:1fr;gap:8px}button{padding:8px 10px}}
+</style>
+<main>
+<header><a href="index.html">◈ NovaPanda</a><span>本地记录簿　/　数据不上传</span></header>
+<h1>机器人交易与交换记录</h1>
+<p>记录双方、时间和交换内容。履约、验收与结算由交易双方自行处理。</p>
+<nav><button class="primary" id="new">＋ 记一笔</button><button id="importBtn">导入记录或 VDC</button>
+<input id="file" hidden type="file" accept=".json"><button id="export">导出我的记录</button></nav>
+<form hidden id="entry">
+<div class="fields">
+<label>类型<select name="kind"><option>交换</option><option>交易</option></select></label>
+<label>发生时间（本地）<input required name="time" type="datetime-local" step="1"></label>
+<label>机器人 A<input required name="a" maxlength="128" placeholder="例如 AMR-07"></label>
+<label>机器人 B<input required name="b" maxlength="128" placeholder="例如 Scout-02"></label>
+<label>A 提供<input required name="give" maxlength="250" placeholder="例如 B 区地图更新"></label>
+<label>B 提供<input required name="receive" maxlength="250" placeholder="例如 通道路况或 2 CNY"></label>
+</div>
+<label>外部交易编号（选填）<input name="reference" maxlength="128"></label>
+<p>手工登记只保存你的陈述，不生成双方签名或 VDC。</p>
+<nav><button class="primary">保存记录</button><button type="button" id="cancel">取消</button></nav>
+</form>
+<div id="message" role="status"></div>
+<section>
+<div class="row"><button id="mine">我的记录</button><button id="samples">示例</button>
+<input id="search" type="search" aria-label="搜索记录" placeholder="搜索设备、编号或交换内容"><input type="date" id="date" aria-label="按本地日期筛选"></div>
+<div id="total"></div><div id="list"></div>
+</section>
+<footer>数据只保存在当前浏览器和站点，清除站点数据会丢失记录，请定期导出。导入仅检查格式，不判断签名有效性或实际履约。只导入交易记录，请勿导入密钥。<br>
+已有 VDC 可下载原文件，通过 <code>python -m novapanda.reverify vdc.json</code> 单独验签。
+<a href="mailto:kwu65348@gmail.com?subject=机器人交换记录反馈">反馈使用体验</a></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), key="novapanda.records.v1";
+const examples=[
+ {id:"EX-01",kind:"交换",time:"2026-12-18T10:30:00+08:00",a:"Scout-02",b:"AMR-07",give:"B 区地图更新",receive:"东侧通道路况"},
+ {id:"EX-02",kind:"交易",time:"2026-12-18T09:20:00+08:00",a:"Dock-03",b:"AMR-07",give:"电能 1.25 kWh",receive:"2.50 CNY"},
+ {id:"EX-03",kind:"交换",time:"2026-12-17T14:15:00+08:00",a:"Rover-05",b:"Scout-02",give:"温度观测数据",receive:"定位校准数据"}
+];
+const local=t=>{const d=new Date(t);return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,19)};
+function describe(r){
+  const v=r?.vdc_id!==undefined;
+  const row=v?{id:r.vdc_id,kind:"VDC",time:r.created_at,a:r.parties?.provider,b:r.parties?.client,
+    give:r.resource_type,receive:"数量 "+r.quantity,reference:r.result_hash}:r;
+  if(!row||![row.id,row.time,row.a,row.b,row.give,row.receive].every(s=>typeof s==="string"&&s.trim())
+    || !Number.isFinite(Date.parse(row.time)) || !/T.*(Z|[+-]\d\d:\d\d)$/.test(row.time)
+    || (v?(!r.signatures||!r.result_hash||!r.vdc_version||!Number.isSafeInteger(r.quantity)):!["交易","交换"].includes(row.kind)))
+    throw Error("请导入本页导出的记录或 VDC JSON。");
+  return row;
+}
+function read(){
+  const items=JSON.parse(localStorage.getItem(key)||"[]");
+  items.forEach(describe);return items;
+}
+function download(filename,items){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:"application/json"}));
+  a.download=filename+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+let mine=true;
+function message(s){$("message").textContent=s}
+function render(){
+  $("mine").setAttribute("aria-pressed",mine);$("samples").setAttribute("aria-pressed",!mine);
+  $("list").replaceChildren();$("total").textContent="";
+  try{
+    const q=$("search").value.trim().toLowerCase(),date=$("date").value;
+    const rows=(mine?read():examples).map(raw=>({raw,r:describe(raw)}))
+      .filter(({r})=>(!date||local(r.time).startsWith(date))&&Object.values(r).join(" ").toLowerCase().includes(q))
+      .sort((x,y)=>Date.parse(y.r.time)-Date.parse(x.r.time));
+    $("total").textContent=(mine?"本机记录":"虚构示例，不计入个人记录")+" · "+rows.length+" 笔"+(rows.length?"　点击展开详情":"　暂无匹配记录");
+    for(const {raw,r} of rows){
+      const box=document.createElement("details"),head=document.createElement("summary"),v=r.kind==="VDC";
+      const cols=[r.kind+" · "+local(r.time).replace("T"," "),r.a+" ⇄ "+r.b,v?r.give+" · "+r.receive:r.give+" ⇄ "+r.receive];
+      for(const col of cols){const el=document.createElement("span");el.textContent=col;head.append(el)}
+      const note=document.createElement("p"),body=document.createElement("pre");
+      note.textContent=!mine?"虚构示例":v?"导入凭证 · 未验签 · 显示凭证创建时间":"手工记录 · 无双方签名";
+      body.textContent=JSON.stringify(raw,null,2);box.append(head,note,body);
+      if(mine){
+        const btn=document.createElement("button");btn.textContent=v?"下载 VDC":"下载记录";
+        btn.onclick=()=>download(v?"vdc":"record",raw);box.append(btn);
+      }
+      $("list").append(box);
+    }
+  }catch(e){message("无法读取本地记录，请检查浏览器存储权限。")}
+}
+function switchTo(personal){
+  mine=personal;$("date").value=$("search").value="";message("");render();
+}
+function save(batch){
+  if(!batch.length)throw Error("文件中没有记录。");
+  const items=read(),ids=new Set(items.map(item=>describe(item).id));
+  for(const item of batch){
+    const id=describe(item).id;
+    if(ids.has(id))throw Error("记录编号重复，本次未写入："+id);
+    ids.add(id);
+  }
+  localStorage.setItem(key,JSON.stringify([...items,...batch]));
+  switchTo(true);message("已在本机保存 "+batch.length+" 笔记录。");
+}
+$("new").onclick=()=>{$("entry").hidden=false;$("entry").elements.time.value=local(Date.now());message("")};
+$("cancel").onclick=()=>{$("entry").hidden=true;message("")};
+$("entry").onsubmit=e=>{
+  e.preventDefault();
+  try{
+    const r=Object.fromEntries(new FormData(e.target));
+    for(const k of Object.keys(r))r[k]=r[k].trim();
+    if(!r.a||!r.b||!r.give||!r.receive||r.a===r.b)throw Error("请填写两个不同的设备和各自提供的内容。");
+    r.time=new Date(r.time).toISOString();r.id=crypto.randomUUID();
+    save([r]);e.target.reset();e.target.hidden=true;
+  }catch(e){message(e.message)}
+};
+$("importBtn").onclick=()=>$("file").click();
+$("file").onchange=async()=>{
+  const f=$("file").files[0];$("file").value="";if(!f)return;
+  try{
+    if(f.size>10000000)throw Error("单个文件请控制在 10 MB 内。");
+    const data=JSON.parse(await f.text());save(Array.isArray(data)?data:[data]);
+  }catch(e){message(e instanceof SyntaxError?"JSON 格式错误。":e.message)}
+};
+$("export").onclick=()=>{try{const all=read();if(all.length)download("novapanda-records",all);else message("还没有个人记录，示例不会导出。")}catch{message("无法导出，请检查存储权限。")}};
+$("mine").onclick=()=>switchTo(true);$("samples").onclick=()=>switchTo(false);
+$("search").oninput=$("date").onchange=render;
+window.addEventListener("storage",render);
+try{mine=read().length>0}catch{mine=false}
+render();
+</script>
+</html>
