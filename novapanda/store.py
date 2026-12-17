@@ -31,12 +31,19 @@ def _exchange_payload(ex) -> dict:
 
 class InMemoryStore:
     def __init__(self) -> None:
+        self._records = {}
         self._d: dict = {}
         self._idem: dict[str, str] = {}
         self._nonces: dict[tuple[str, str], float] = {}
         self._vdcs: dict[str, dict] = {}
         self._vdc_by_ex: dict[str, str] = {}
         self._stakes: dict[str, dict] = {}
+
+    def record_insert(self, doc: dict) -> dict:
+        return json.loads(self._records.setdefault(doc["record_id"], json.dumps(doc)))
+
+    def record_get(self, record_id: str) -> Optional[dict]:
+        return json.loads(self._records.get(record_id, "null"))
 
     def vdc_upsert(self, exchange_id: str, vdc: dict) -> None:
         vid = vdc["vdc_id"]
@@ -117,9 +124,21 @@ class InMemoryStore:
 
 
 class SQLiteStore:
+    def record_insert(self, doc: dict) -> dict:
+        with self._lock, self._cx:
+            self._cx.execute("INSERT INTO exchange_records(id,data) VALUES (?,?) ON CONFLICT(id) DO NOTHING",
+                             (doc["record_id"], json.dumps(doc)))
+            return self.record_get(doc["record_id"])
+
+    def record_get(self, record_id: str) -> Optional[dict]:
+        with self._lock:
+            row = self._cx.execute("SELECT data FROM exchange_records WHERE id=?", (record_id,)).fetchone()
+            return json.loads(row[0]) if row else None
+
     def __init__(self, path: str = ":memory:") -> None:
         self._cx = sqlite3.connect(path, check_same_thread=False)
         self._lock = threading.RLock()
+        self._cx.execute("CREATE TABLE IF NOT EXISTS exchange_records(id TEXT PRIMARY KEY, data TEXT NOT NULL)")
         self._cx.execute(
             "CREATE TABLE IF NOT EXISTS exchanges("
             "id TEXT PRIMARY KEY, version INTEGER NOT NULL, data TEXT NOT NULL)"

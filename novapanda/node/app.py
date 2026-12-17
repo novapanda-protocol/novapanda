@@ -553,6 +553,9 @@ def create_app(
         """认证：返回调用者 agent_id；未启用鉴权时返回 None。"""
         if not auth:
             return None
+        return await signed_caller(request)
+
+    async def signed_caller(request: Request) -> str:
         aid = request.headers.get("X-Agent-Id")
         nonce = request.headers.get("X-Nonce")
         sig = request.headers.get("X-Signature")
@@ -569,6 +572,9 @@ def create_app(
         if not ok:
             raise AuthError(409, "E_REPLAY", "nonce 已被使用（重放）")
         return aid
+
+    from ..records import mount_records
+    mount_records(app, store, signed_caller)
 
     def authz(caller: Optional[str], allowed: set[str]) -> None:
         """授权：未启用鉴权时跳过；否则 caller 必须属于 allowed。"""

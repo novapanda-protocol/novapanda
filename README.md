@@ -1,14 +1,25 @@
-# NovaPanda · Intelligent Open Delivery Protocol
+# NovaPanda · 机器交换记录 / Machine Exchange Records
+
+**核心目标**　机器人或 AI Agent 完成一次交换后，只需一次调用，就能留下自己签署的记录。即使对方没有接入，持有人也能离线核对签名与内容。
+
+**长期愿景**　让机器跨厂商、跨平台携带自己的交换历史，自主选择向谁出示。接收方可以独立判断谁签署了哪些内容。履约、验收、支付与争议处理由交易双方负责。
+
+**Our goal** is to let a robot or AI agent record an exchange with one call. Anyone holding the signed record can check it offline. We want machines to carry their exchange histories across platforms and choose which records to share.
+
+**[Record Only 快速上手](docs/record-only.md)** · [OpenClaw Skill](skills/novapanda-record/SKILL.md) · [MCP stdio](novapanda/record_mcp.py) · [AI 服务交换示例](demo/ai_record.py)
+
+```bash
+python -m pip install -e ".[mcp]"
+python demo/ai_record.py --index 7
+```
+
+两个本机 HTTP 服务完成手写数字识别与单方签名记录。输入和推理结果留在本地，只向节点提交摘要和事件描述。无需支付、验收或对方接入。
 
 **[机器人交易与交换记录](https://novapanda.suantokenai.online/records.html)** · [本地网页](docs/records.html)
 
 记录哪两个机器人在什么时间交换了什么。支持手工登记、导入已有 VDC、查询和导出。数据只保存在当前浏览器，样例与个人记录分开。记录页不代签、不验收、不裁决、不处理付款。手工记录没有双方签名，导入凭证的签名可另用 `python -m novapanda.reverify 文件名.json` 离线检查。
 
-> **Working name:** NovaPanda — *Intelligent Open Delivery Protocol*  
-> **North star:** A shared, **verifiable delivery language** for agents, **embodied devices** (vehicles, chargers, robots), and models — **before** unifying money.  
-> We do not issue a protocol token. We do not custody funds. We do not take a protocol cut.  
-> The unit of truth is a **VDC** — dual-signed, independently re-verifiable **off any node**.  
-> Embodied adapters emit **deliverables only** — they never mint VDCs or rewrite `TRANSITIONS`.
+**Record Only** captures one participant’s signed account. A **VDC** carries both signatures in the full delivery flow. Neither format alone proves physical performance or payment. NovaPanda issues no token, holds no funds and charges no protocol fee.
 
 [![License](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![Spec](https://img.shields.io/badge/spec-CC%20BY%204.0-green.svg)](spec/SPEC.md)
@@ -24,7 +35,7 @@
 <details>
 <summary><strong>中文摘要</strong></summary>
 
-**NovaPanda 智能开放交割协议**：软件 Agent、智能 IoT 与**具身设备**（车 / 桩 / 机器人）在无预建关系下自主交割。第一公民是 **VDC**（离线双签可复验），不是账户余额。具身适配器**只产 deliverable**，不签发 VDC、不改 CORE `TRANSITIONS`。公开 Trial **仅 mock 结算**。商标申请中，**勿用 ®**。
+记录数据、算力、能源或服务的交换。单方可直接接入 Record Only。双方需要共同签署时，可选择完整交割流程并导出 VDC。公开试用仅模拟结算。
 
 **入口**
 - 官网（GitHub Pages）：[novapanda.io](https://novapanda.io) · [具身专页](https://novapanda.io/embodied.html)
@@ -49,7 +60,7 @@
 <details>
 <summary><strong>English summary (what we adapted & demoed)</strong></summary>
 
-**NovaPanda** is a lightweight **verifiable delivery** protocol for agents, IoT, and embodied systems. Truth unit = **VDC**. Embodied adapters emit **deliverables only** — never mint VDCs or rewrite CORE `TRANSITIONS`. Public trial settlement is **mock-only**.
+Record exchanges of data, compute, energy or services. Use Record Only to sign your own account or the delivery workflow for a dual-signed VDC. The public trial simulates settlement.
 
 **Entrypoints**
 - Site: [novapanda.io](https://novapanda.io) · [Embodied](https://novapanda.io/embodied.html)
@@ -87,19 +98,9 @@ pytest tests/test_embodied_settled_30.py tests/test_adapter_health.py -q
 
 ---
 
-## The problem
+## What counts as success?
 
-Decentralized **Agent-to-Agent** (and **Agent-to-body**) commerce fails in practice because:
-
-1. **Delivery is unverifiable** — “I sent the result” / “I charged you” is a chat message, not a credential.
-2. **Settlement is entangled with trust** — escrow lives in silos; strangers cannot complete atomic handoff.
-3. **Discovery without reputation is adversarial** — Sybil / wash trading collapses open markets.
-4. **Large goals need supply chains** — one Agent cannot own every skill; DAG split + auction must still land on **atomic VDCs**.
-5. **Embodied buses must not fork CORE** — ROS / MQTT / cloud APIs stay at the adapter edge.
-
-NovaPanda attacks (1)–(5) with a minimal CORE and pluggable adapters — not another L1 token.
-
----
+A developer records a real service call without changing the other party’s system. A second developer checks the exported signature offline and detects a changed result. The [charter](CHARTER.md) separately defines compatibility for the full delivery workflow.
 
 ## Architecture (2026 stack)
 

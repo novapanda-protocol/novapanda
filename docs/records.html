@@ -59,6 +59,15 @@ const examples=[
 ];
 const local=t=>{const d=new Date(t);return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,19)};
 function describe(r){
+  if(r?.claim?.version==="novapanda.record/v1"){
+    const {reporter,event}=r.claim;
+    if(!/^[a-f0-9]{64}$/.test(r.record_id)||typeof r.signature!=="string"||
+       ![reporter,event?.counterparty,event?.provided,event?.received,event?.occurred_at,event?.external_trade_id]
+         .every(s=>typeof s==="string"&&s.trim())||!Number.isFinite(Date.parse(event.occurred_at)))
+      throw Error("Record Only 记录格式错误。");
+    return {id:r.record_id,kind:"单方记录",time:event.occurred_at,a:reporter,b:event.counterparty,
+            give:event.provided,receive:event.received,reference:event.external_trade_id};
+  }
   const v=r?.vdc_id!==undefined;
   const row=v?{id:r.vdc_id,kind:"VDC",time:r.created_at,a:r.parties?.provider,b:r.parties?.client,
     give:r.resource_type,receive:"数量 "+r.quantity,reference:r.result_hash}:r;
@@ -93,7 +102,8 @@ function render(){
       const cols=[r.kind+" · "+local(r.time).replace("T"," "),r.a+" ⇄ "+r.b,v?r.give+" · "+r.receive:r.give+" ⇄ "+r.receive];
       for(const col of cols){const el=document.createElement("span");el.textContent=col;head.append(el)}
       const note=document.createElement("p"),body=document.createElement("pre");
-      note.textContent=!mine?"虚构示例":v?"导入凭证 · 未验签 · 显示凭证创建时间":"手工记录 · 无双方签名";
+      note.textContent=!mine?"虚构示例":v?"导入凭证 · 未验签 · 显示凭证创建时间":
+        r.kind==="单方记录"?"仅记录方声明 · 未验签 · 可用 np-record verify record.json 离线验签":"手工记录 · 无双方签名";
       body.textContent=JSON.stringify(raw,null,2);box.append(head,note,body);
       if(mine){
         const btn=document.createElement("button");btn.textContent=v?"下载 VDC":"下载记录";

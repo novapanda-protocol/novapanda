@@ -52,6 +52,39 @@ class NovaPandaClient:
         r.raise_for_status()
         return r.json()
 
+    def record(self, **fields) -> dict:
+        from ..records import Event, Record, sign_record
+
+        record = sign_record(self.identity, Event(**fields))
+        result = self._post("/records", record.model_dump())
+        if Record.model_validate(result) != record:
+            raise ValueError("node returned a different record")
+        return result
+
+    def get_record(self, record_id: str) -> dict:
+        import re
+        from ..records import Record
+
+        if not re.fullmatch("[0-9a-f]{64}", record_id):
+            raise ValueError("invalid record ID")
+        path = "/records/" + record_id
+        nonce = secrets.token_hex(16)
+        r = self._http.get(path, headers={
+            "X-Agent-Id": self.agent_id, "X-Nonce": nonce,
+            "X-Signature": sign_request(self.identity, "GET", path, nonce, b""),
+        })
+        r.raise_for_status()
+        record = Record.model_validate(r.json())
+        if record.record_id != record_id or not record.valid():
+            raise ValueError("invalid record returned by node")
+        return record.model_dump()
+
+    @staticmethod
+    def verify_record(record: dict) -> dict:
+        from ..records import check_record, Record
+
+        return check_record(Record.model_validate(record))
+
     # --- client 侧 ---
     def propose(self, *, provider: str, resource_type: str, quantity: int,
                 rule_id: str, price: dict, idempotency_key: str,
